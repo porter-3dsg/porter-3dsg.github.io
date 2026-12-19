@@ -26,7 +26,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible { 
 svg { display:block; width:1em; height:1em; flex:none }
 i { display:inline-flex; align-items:center }
 img { display:block; max-width:100% }
-[hidden],.symbols { display:none!important }
+[hidden],.symbols,html:lang(en) [lang="zh-CN"],html:lang(zh) [lang="en"] { display:none!important }
+html:lang(zh) {
+  --cjk: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --title: Manrope,Inter,var(--cjk);
+  font-family:Inter,var(--cjk);
+}
+html:lang(zh) :is(h1,h2,h3) { letter-spacing:-.015em; line-height:1.35 }
+html:lang(zh) .article p { line-height:1.9 }
 .skip { position:absolute; top:-70px; padding:10px 20px; background:white; z-index:10 }
 .skip:focus { top:0 }
 .wrap { width:min(1160px, 91%); margin-inline:auto }
@@ -36,13 +43,16 @@ img { display:block; max-width:100% }
 .brand { gap:9px; font:800 21px var(--title); letter-spacing:.012em; color:#132e32 }
 nav { gap:36px; font-size:14px; font-weight:550; color:#495760 }
 nav a:hover,footer a:hover { color:var(--teal) }
+#language { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:5px 10px; border-radius:16px; border:1px solid #cfe1dd; background:#f5faf9; color:#087466; font-size:13px; font-weight:600; white-space:nowrap; line-height:1.5; font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif }
+#language i { font-size:16px }
+#language:hover { background:#e6f5f1; border-color:#8ebeb4 }
 .hero { text-align:center; padding:38px 20px 36px }
 .venue { justify-content:center; color:#047c6c; font-size:14px; font-weight:750; gap:5px; letter-spacing:.065em; line-height:1 }
 .venue svg { width:24px; height:24px; color:#14957f }
 .venue svg:last-child { transform:scaleX(-1) }
 h1,h2,h3 { font-family:var(--title) }
 h1 { font-size:clamp(38px, 4vw, 56px); letter-spacing:-.037em; word-spacing:.015em; line-height:1.15; font-weight:790; margin:12px auto 22px; color:#16222e }
-h1 span { color:var(--teal); letter-spacing:-.036em }
+h1 span:first-child { color:var(--teal); letter-spacing:-.036em }
 .authors,.institutions { flex-wrap:wrap; justify-content:center }
 .authors { gap:3px 19px; font-size:16.5px; font-weight:540; line-height:1.55; letter-spacing:-.019em; color:#293842 }
 sup { position:relative; top:-.55em; vertical-align:baseline; font-weight:600; line-height:0; font-size:.65em; color:var(--teal); margin-left:2px }
@@ -54,8 +64,6 @@ sup { position:relative; top:-.55em; vertical-align:baseline; font-weight:600; l
 .pill.primary { background:#17272c; border-color:#17272c; color:white; padding:0 22px }
 a.pill:hover { background:#f1f9f7; border-color:#a7c8c1; transform:translateY(-1px) }
 a.primary:hover { color:white; background:#096d60; border-color:#096d60 }
-.pending { background:#f6f8f8; border-color:#e7ebeb; color:#65717a }
-.pending span { font-size:12px; font-weight:450; margin-left:-3px; color:#687480 }
 
 /* One scene, with controls in the quiet margins of the cutaway. */
 .viewer { border:1px solid #d6e2df; border-radius:23px; overflow:hidden; background:white; box-shadow:0 10px 35px #173f390a,0 3px 7px #173f3905 }
@@ -232,7 +240,6 @@ footer a:last-child { margin-left:auto }
   .institutions { font-size:12px; margin-top:10px; line-height:1.55; max-width:520px; row-gap:4px; text-wrap:balance }
   .links { gap:8px; margin-top:18px }
   .pill,.pill.primary { height:38px; font-size:13px; padding-inline:14px; gap:6px }
-  .pending span { font-size:11px }
   .viewer { border-radius:17px }
   .stage { height:clamp(446px,78vw,540px); display:flex; flex-direction:column }
   .viewport { position:relative; inset:auto; width:100%; flex:1; min-height:0; margin:0 0 31px }
@@ -289,7 +296,9 @@ footer a:last-child { margin-left:auto }
   .nav { height:54px }
   .brand { font-size:16px }
   .brand img { width:25px; height:25px }
-  nav { gap:13px; font-size:12px }
+  nav { gap:clamp(8px,2.45vw,13px); font-size:12px }
+  #language { padding:4px 8px; font-size:12px }
+  #language i { display:none }
   .venue { font-size:12px }
   .venue svg { width:21px; height:21px }
   .desktop { display:none }
@@ -299,9 +308,6 @@ footer a:last-child { margin-left:auto }
   .links { gap:6px }
   .pill,.pill.primary { padding-inline:10px; font-size:12px; gap:5px; height:35px }
   .pill i { font-size:15px }
-  .pending { display:grid; grid-template-columns:auto 1fr; grid-template-rows:12px 10px; gap:0 6px; align-content:center; text-align:left }
-  .pending i { grid-row:1/3 }
-  .pending span { font-size:9px; margin:0 }
   .stage { height:clamp(407px,103vw,466px) }
   .tasks { margin:17px 13px 0 }
   .task-description { min-height:36px }
@@ -314,14 +320,21 @@ footer a:last-child { margin-left:auto }
   .pin { font-size:9.5px; gap:2px; padding-inline:5px }
   footer { margin-top:42px; gap:11px; font-size:12px }
 }
-@media(max-width:370px) {
-  nav { gap:9px; font-size:11px }
+@media(max-width:380px) {
+  nav { gap:7px; font-size:11px }
+  .nav .brand { gap:4px; font-size:14px }
+  .nav .brand img { width:21px; height:21px }
+  #language { padding:4px 6px; font-size:11px }
   .links { max-width:284px; margin-inline:auto; display:grid; grid-template-columns:1fr 1fr }
   .pill,.pill.primary { padding-inline:8px; font-size:12px; justify-content:center }
-  .pending { display:flex }
   #tasks button i { display:none }
   .bar { grid-template-columns:98px 1fr 44px; font-size:11px }
   .bar b { font-size:10.5px }
+}
+@media(max-width:340px) {
+  .nav .brand { font-size:0; gap:0 }
+  .nav .brand img { width:25px; height:25px }
+  nav { gap:11px }
 }
 @media (min-width:941px) and (max-height:850px) {
   .hero { padding-block:25px 26px }

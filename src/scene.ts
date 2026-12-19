@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { icon } from './icons'
+import { objectCaption, text } from './language'
 import room from './data/room.json'
 import type { Action } from './demo'
 
@@ -20,8 +21,8 @@ const callouts = {
   pull: [4, 5, 45],
   keep: [38],
 }
-const names: Record<number, string> = {
-  4: 'Wall art', 5: 'Door', 38: 'Coffee table', 45: 'Armchair',
+const names: Record<number, [string, string]> = {
+  4: ['Wall art', '墙上画作'], 5: ['Door', '门'], 38: ['Coffee table', '茶几'], 45: ['Armchair', '扶手椅'],
 }
 const vertexShader = `
   attribute vec3 rgb;
@@ -253,7 +254,7 @@ export async function createRoom(canvas: HTMLCanvasElement, onSelect: (index: nu
       if (id === undefined) continue
       const element = document.createElement('span')
       element.className = 'pin ' + role
-      element.innerHTML = icon(role === 'push' ? 'up' : role === 'pull' ? 'down' : 'keep') + names[id]
+      element.innerHTML = icon(role === 'push' ? 'up' : role === 'pull' ? 'down' : 'keep') + text(...names[id])
       pins.append(element)
       badges.push({ index:objects.findIndex(o => o.id === id), element })
     }
@@ -299,7 +300,7 @@ export async function createRoom(canvas: HTMLCanvasElement, onSelect: (index: nu
     canvas.style.cursor = index < 0 ? 'grab' : 'pointer'
     tooltip.hidden = index < 0
     if (index < 0) return
-    tooltip.textContent = objects[index].caption
+    tooltip.textContent = objectCaption(objects[index].caption)
     tooltip.style.left = Math.min(width - tooltip.offsetWidth - 6, e.offsetX + 12) + 'px'
     tooltip.style.top = Math.max(0, e.offsetY - 37) + 'px'
   })

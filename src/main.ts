@@ -1,7 +1,9 @@
 import { icon } from './icons'
 import results from './data/compression.json'
 import { demo } from './demo'
+import { initLanguage, text } from './language'
 
+initLanguage()
 document.querySelectorAll<HTMLElement>('[data-icon]').forEach(el => {
   el.innerHTML = icon(el.dataset.icon!)
 })
@@ -51,15 +53,15 @@ copy.onclick = async () => {
   clearTimeout(copyTimer)
   try {
     await navigator.clipboard.writeText(bib.textContent!)
-    label.textContent = 'Copied!'
+    label.textContent = text('Copied!', '已复制！')
   } catch {
     const range = document.createRange()
     range.selectNodeContents(bib)
     window.getSelection()?.removeAllRanges()
     window.getSelection()?.addRange(range)
-    label.textContent = 'Selected · Copy manually'
+    label.textContent = text('Selected · Copy manually', '已选中，请手动复制')
   }
-  copyTimer = window.setTimeout(() => { label.textContent = 'Copy BibTeX' }, 3000)
+  copyTimer = window.setTimeout(() => { label.textContent = text('Copy BibTeX', '复制 BibTeX') }, 3000)
 }
 
 demo()

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>PORTER: Edge–Cloud Residency for Persistent 3D Scene Graph Memory</title>
+  <title data-zh="PORTER：面向持久化三维场景图记忆的端云驻留管理">PORTER: Edge–Cloud Residency for Persistent 3D Scene Graph Memory</title>
   <meta name="description" content="ICLR 2027 · Explore how PORTER moves 3D object data between a robot and the cloud as its tasks change. Interactive scene, method, and experiments.">
   <meta property="og:title" content="PORTER: Edge–Cloud Residency for Persistent 3D Scene Graph Memory">
   <meta property="og:description" content="What should a robot keep on board? Explore the interactive 3D scene from PORTER, ICLR 2027.">
@@ -25,19 +25,20 @@
   <script type="module" src="./src/main.ts"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#demo">Skip to interactive demo</a>
+  <a class="skip" href="#demo" data-zh="跳到交互演示">Skip to interactive demo</a>
   <header class="masthead">
     <div class="wrap nav">
-      <a class="brand" href="#top"><img src="./porter.svg" alt="" width="34" height="34">PORTER</a>
-      <nav aria-label="Page sections">
-        <a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+      <a class="brand" href="#top" aria-label="PORTER"><img src="./porter.svg" alt="" width="34" height="34">PORTER</a>
+      <nav aria-label="Page sections" data-zh-aria-label="页面导航">
+        <a href="#demo" data-zh="演示">Demo</a><a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="结果">Results</a><a href="#citation" data-zh="引用">Citation</a>
+        <button id="language" type="button" aria-label="切换到中文" data-zh-aria-label="Switch to English"><i data-icon="globe"></i><span data-zh="EN">中文</span></button>
       </nav>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="venue"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#laurel"/></svg>ICLR 2027<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#laurel"/></svg></div>
-      <h1 id="title"><span>PORTER:</span> Edge–Cloud Residency for<br class="desktop"> Persistent 3D Scene Graph Memory</h1>
+      <h1 id="title"><span>PORTER:</span> <span lang="en">Edge–Cloud Residency for<br class="desktop"> Persistent 3D Scene Graph Memory</span><span lang="zh-CN">面向持久化三维场景图记忆的<br class="desktop">端云驻留管理</span></h1>
       <div class="authors">
         <span>Yue Chang<sup>1</sup></span>
         <span>Yifan Tian<sup>1</sup></span>
@@ -49,48 +50,48 @@
         <span>Sihong Xie<sup>1,†</sup></span>
       </div>
       <div class="institutions">
-        <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
-        <span><sup>2</sup>Guangdong University of Technology</span>
-        <span><sup>†</sup>Corresponding author</span>
+        <span><sup>1</sup><span data-zh="香港科技大学（广州）">The Hong Kong University of Science and Technology (Guangzhou)</span></span>
+        <span><sup>2</sup><span data-zh="广东工业大学">Guangdong University of Technology</span></span>
+        <span><sup>†</sup><span data-zh="通讯作者">Corresponding author</span></span>
       </div>
       <div class="links">
-        <a class="pill primary" href="https://openreview.net/forum?id=KAHOmLtOMn" target="_blank" rel="noopener" aria-label="Paper on OpenReview"><i data-icon="paper"></i>Paper</a>
-        <a class="pill" href="https://arxiv.org/abs/2609.33258" target="_blank" rel="noopener" aria-label="Earlier preprint on arXiv"><i data-icon="arxiv"></i>arXiv</a>
-        <span class="pill pending"><i data-icon="github"></i>Code <span>coming soon</span></span>
+        <a class="pill primary" href="https://openreview.net/forum?id=KAHOmLtOMn" target="_blank" rel="noopener" aria-label="Paper on OpenReview" data-zh-aria-label="在 OpenReview 查看论文"><i data-icon="paper"></i><span data-zh="论文">Paper</span></a>
+        <a class="pill" href="https://arxiv.org/abs/2609.33258" target="_blank" rel="noopener" aria-label="Earlier preprint on arXiv" data-zh-aria-label="在 arXiv 查看早期预印本"><i data-icon="arxiv"></i>arXiv</a>
+        <a class="pill" href="https://github.com/porter-3dsg/porter-3dsg" target="_blank" rel="noopener" aria-label="Code on GitHub" data-zh-aria-label="在 GitHub 查看代码"><i data-icon="github"></i><span data-zh="代码">Code</span></a>
         <a class="pill" href="#citation"><i data-icon="quote"></i>BibTeX</a>
       </div>
     </section>
 
-    <section class="wrap" id="demo" aria-label="Interactive 3D demo">
+    <section class="wrap" id="demo" aria-label="Interactive 3D demo" data-zh-aria-label="三维交互演示">
       <div class="viewer" id="viewer">
         <div class="stage">
           <div class="viewport" id="viewport">
-            <img class="poster" src="./scene/preview.webp" alt="A cutaway 3D point cloud of the Replica living room during a task switch.">
-            <canvas id="scene" aria-label="Replica Room 0. Drag to orbit, select a point cloud to inspect an object." tabindex="0"></canvas>
+            <img class="poster" src="./scene/preview.webp" alt="A cutaway 3D point cloud of the Replica living room during a task switch." data-zh-alt="任务切换时，Replica 客厅的三维点云剖视图。">
+            <canvas id="scene" aria-label="Replica Room 0. Drag to orbit, select a point cloud to inspect an object." data-zh-aria-label="Replica 房间 0。拖动旋转视角，点选物体查看详情。" tabindex="0"></canvas>
             <div id="pins" aria-hidden="true"></div>
             <div id="tooltip" hidden></div>
           </div>
           <div class="tasks">
-            <div class="eyebrow"><span class="live"></span> Interactive demo</div>
-            <h2>Switch the task</h2>
-            <div id="tasks" role="group" aria-label="Select the robot's next task">
-              <button data-task="reading" aria-pressed="false"><i data-icon="book"></i>Cozy Reading</button>
-              <button data-task="gallery" aria-pressed="true"><i data-icon="gallery"></i>Art Display</button>
-              <button data-task="departure" aria-pressed="false"><i data-icon="lock"></i>Secure the Room</button>
+            <div class="eyebrow"><span class="live"></span><span data-zh="交互演示">Interactive demo</span></div>
+            <h2 data-zh="切换任务">Switch the task</h2>
+            <div id="tasks" role="group" aria-label="Select the robot's next task" data-zh-aria-label="选择机器人的下一个任务">
+              <button data-task="reading" aria-pressed="false"><i data-icon="book"></i><span>Cozy Reading</span></button>
+              <button data-task="gallery" aria-pressed="true"><i data-icon="gallery"></i><span>Art Display</span></button>
+              <button data-task="departure" aria-pressed="false"><i data-icon="lock"></i><span>Secure the Room</span></button>
             </div>
             <div class="task-description" id="task-description"></div>
           </div>
           <div class="residency" aria-live="polite">
-            <div>Target on robot <b id="resident"></b></div>
+            <div><span data-zh="本地驻留目标">Target on robot</span><b id="resident"></b></div>
             <div class="meter"><span id="fill"></span></div>
             <small id="bytes"></small>
           </div>
-          <div class="tools" aria-label="Camera controls">
-            <button data-icon="reset" class="square" id="reset" title="Reset view" aria-label="Reset view"></button>
+          <div class="tools" aria-label="Camera controls" data-zh-aria-label="视角控制">
+            <button data-icon="reset" class="square" id="reset" title="Reset view" aria-label="Reset view" data-zh-title="重置视角" data-zh-aria-label="重置视角"></button>
             <button data-icon="expand" class="square" id="expand" title="Fullscreen" aria-label="Fullscreen"></button>
           </div>
           <aside class="inspect" id="inspect" hidden aria-live="polite">
-            <button id="close-object" aria-label="Close object details" data-icon="close"></button>
+            <button id="close-object" aria-label="Close object details" data-zh-aria-label="关闭物体详情" data-icon="close"></button>
             <span id="object-id"></span><strong id="object-name"></strong><small id="object-info"></small>
           </aside>
           <div class="hint"><i data-icon="orbit"></i><span id="hint">Drag to rotate &nbsp;·&nbsp; Click an object to inspect</span></div>
@@ -99,44 +100,52 @@
         <div class="transport">
           <button class="play" id="play" aria-label="Play transition" title="Play transition" data-icon="play"></button>
           <div class="sequence" id="sequence"></div>
-          <input type="range" id="time" min="0" max="1000" value="520" aria-label="Task transition progress">
+          <input type="range" id="time" min="0" max="1000" value="520" aria-label="Task transition progress" data-zh-aria-label="任务切换进度">
           <div class="legend">
-            <span class="push"><i data-icon="up"></i>Push <b id="push"></b></span>
-            <span class="pull"><i data-icon="down"></i>Pull <b id="pull"></b></span>
-            <span class="keep"><i data-icon="keep"></i>Keep <b id="keep"></b></span>
+            <span class="push"><i data-icon="up"></i><span data-zh="推送">Push</span><b id="push"></b></span>
+            <span class="pull"><i data-icon="down"></i><span data-zh="拉取">Pull</span><b id="pull"></b></span>
+            <span class="keep"><i data-icon="keep"></i><span data-zh="保留">Keep</span><b id="keep"></b></span>
           </div>
         </div>
       </div>
-      <p class="caption"><b>Replica · Room 0.</b> In this precomputed replay, faded objects show where offloaded payloads belong. All 45 anchors stay on the robot.</p>
+      <p class="caption"><b>Replica · Room 0</b></p>
     </section>
 
     <section id="method" class="article">
-      <div class="section-label">Method</div>
-      <h2>What should a robot keep on board?</h2>
-      <p class="intro">A robot may need a chair to set up a reading corner, a door to secure the room, and the same chair again tomorrow. Keeping every point cloud on board is expensive. Deleting it means rebuilding it later.</p>
+      <div class="section-label" data-zh="方法">Method</div>
+      <h2 data-zh="记忆不断增长，机器人该把什么留在本地？">What should a robot keep on board?</h2>
+      <p class="intro" lang="en">Over months or years of operation, a robot keeps gathering observations, but its onboard memory is finite. Even if each task needs only a few objects, their point clouds and images accumulate. Deleting that data can mean mapping the same objects all over again. PORTER separates <strong>what the robot remembers</strong> from <strong>what it needs on board right now</strong>.</p>
+      <p class="intro" lang="zh-CN">机器人连续工作几个月，甚至几年，新的观测源源不断，本地存储空间却是有限的。即使每次任务只涉及少数物体，累积的点云和图像也会逐渐占满空间。可一旦删掉这些数据，下次用到时又得重新观测和建图。PORTER 的出发点是：<strong>长期记住一个物体，不必一直把它的全部细节留在本地。</strong></p>
       <div class="steps">
-        <article><i data-icon="layers"></i><h3>Separate identity from detail</h3>
-          <p>Each object keeps a lightweight <b>anchor</b> on the robot. Its <b>payload</b>, including geometry and observation history, can move between the robot and the cloud.</p></article>
-        <article><i data-icon="support"></i><h3>Find irreplaceable support</h3>
-          <p>Two chairs can both provide seating, but neither can replace the only lamp. <b>Irreplaceable Support Erasure (ISE)</b> measures how much removing one payload weakens support for the task’s requirements.</p></article>
-        <article><i data-icon="switch"></i><h3>Update the working set</h3>
-          <p>PORTER repeatedly selects the smallest marginal ISE per byte and updates the scores. At a task switch, it pushes unneeded payloads and pulls missing ones for the new working set.</p></article>
+        <article><i data-icon="layers"></i><h3 data-zh="卸载细节，保留物体身份">Keep a record of every object</h3>
+          <p lang="en">Each object in the 3D scene graph has a small <b>anchor</b> on the robot. It holds the object’s identity and enough information to find it again. The larger <b>payload</b>, such as its point cloud and past images, can move to the cloud.</p>
+          <p lang="zh-CN">三维场景图中的每个物体都在本地保留一个轻量的<b>锚点（Anchor）</b>，记录物体的身份和检索信息。占空间的点云、历史图像等<b>载荷（Payload）</b>可以移到云端，机器人依然能找到这个物体。</p>
+        </article>
+        <article><i data-icon="support"></i><h3 data-zh="还有别的物体能替代它吗？">What would the task lose?</h3>
+          <p lang="en">A reading corner needs a seat. If both a chair and a sofa are available, offloading the chair’s data may cost little. If the chair is the last option, the cost is much higher. <b>Irreplaceable Support Erasure (ISE)</b> measures this loss for each task requirement.</p>
+          <p lang="zh-CN">布置阅读角需要一个座位。有沙发可选时，卸载扶手椅的数据影响很小；如果只剩这把椅子，代价就大得多。<b>不可替代支持损失（ISE）</b>衡量的就是：卸载一个物体的载荷后，当前任务的各项需求会失去多少支持。</p>
+        </article>
+        <article><i data-icon="switch"></i><h3 data-zh="随任务调整本地记忆">Make room for the next task</h3>
+          <p lang="en">PORTER first selects the payload with the smallest increase in ISE per byte freed. It reassesses the remaining options after each choice. When the task changes, it sends unneeded payloads to the cloud and retrieves those needed locally.</p>
+          <p lang="zh-CN">同样释放一字节空间，卸载谁的代价最小？PORTER 每选出一个载荷，就重新计算其余载荷的卸载代价。任务切换时，机器人把暂时不用的载荷推到云端，再取回新任务需要的载荷。</p>
+        </article>
       </div>
     </section>
 
     <section id="results" class="article">
-      <div class="section-label">Results</div>
-      <h2>How much can be offloaded?</h2>
-      <p class="intro">On 25 JITOMA-Bench Tier 3 tasks, PORTER matches Keep-All mRecall@3 through <strong>91% payload-byte offloading</strong>. Drag the slider to compare five policies on the same ConceptGraphs maps.</p>
+      <div class="section-label" data-zh="实验结果">Results</div>
+      <h2 data-zh="能卸载多少数据？">How much can be offloaded?</h2>
+      <p class="intro" lang="en">On 25 JITOMA-Bench Tier 3 tasks, PORTER matches Keep-All mRecall@3 through <strong>91% payload-byte offloading</strong>. Drag the slider to compare five policies on the same ConceptGraphs maps.</p>
+      <p class="intro" lang="zh-CN">在 JITOMA-Bench Tier 3 的 25 个任务中，即使按字节数卸载了 <strong>91% 的载荷</strong>，PORTER 的 mRecall@3 仍与全部保留在本地（Keep-All）时相同。拖动滑块，比较五种策略在相同 ConceptGraphs 地图上的表现。</p>
       <figure class="chart">
-        <div class="chart-header"><h3>Relative mRecall@3</h3><span>% of Keep-All</span></div>
+        <div class="chart-header"><h3 data-zh="相对 mRecall@3">Relative mRecall@3</h3><span data-zh="以 Keep-All 为 100%">% of Keep-All</span></div>
         <div id="bars"></div>
         <div class="checkpoints">
-          <label for="offload">Payload bytes offloaded</label>
+          <label for="offload" data-zh="载荷卸载比例（按字节）">Payload bytes offloaded</label>
           <output id="offload-value" for="offload">91%</output>
         </div>
         <input id="offload" type="range" min="0" max="100" step="0.02" value="91" aria-controls="bars" aria-describedby="chart-note">
-        <div id="ticks" role="group" aria-label="Jump to an offloading ratio">
+        <div id="ticks" role="group" aria-label="Jump to an offloading ratio" data-zh-aria-label="跳转到指定卸载比例">
           <button value="0" style="left:0%">0%</button>
           <button value="25" style="left:25%">25%</button>
           <button value="50" style="left:50%">50%</button>
@@ -146,41 +155,46 @@
           <button value="95" style="left:95%">95%</button>
           <button value="100" style="left:100%">100%</button>
         </div>
-        <figcaption id="chart-note">The marker on each bar shows Keep-All (100%). Removing distractors can briefly raise relative recall above 100%.</figcaption>
+        <figcaption id="chart-note" data-zh="每个条形上的虚线表示 Keep-All（100%）。卸载干扰项后，相对召回率有时会超过 100%。">The marker on each bar shows Keep-All (100%). Removing distractors can briefly raise relative recall above 100%.</figcaption>
       </figure>
       <figure class="paper-figure" id="figure-2">
-        <a href="./fig2-compression.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution compression figure">
-          <img src="./fig2-compression.svg" width="3147" height="1000" loading="lazy" alt="Five recall curves as more object data is offloaded. At 95% offloading, PORTER retains 85% of Keep-All recall versus 25% for Requirement/Byte.">
+        <a href="./fig2-compression.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution compression figure" data-zh-aria-label="查看压缩实验原图">
+          <img src="./fig2-compression.svg" width="3147" height="1000" loading="lazy" data-zh-alt="卸载 95% 时，PORTER 保留了 Keep-All 召回率的 85%，Requirement/Byte 则保留了 25%。" alt="Five recall curves as more object data is offloaded. At 95% offloading, PORTER retains 85% of Keep-All recall versus 25% for Requirement/Byte.">
           <i data-icon="expand"></i>
         </a>
-        <figcaption><b>Figure 2.</b> Task retention under progressive compression. The dashed lines compare policies at the same offloading ratios.</figcaption>
+        <figcaption lang="en"><b>Figure 2.</b> Task retention under progressive compression. The dashed lines compare policies at the same offloading ratios.</figcaption>
+        <figcaption lang="zh-CN"><b>图 2.</b> 随着卸载比例上升，各策略的相对召回率如何变化。虚线连接相同卸载比例下的结果。</figcaption>
       </figure>
 
       <section id="robot-study">
-        <div class="section-label">Real-robot study</div>
-        <h2>Revisiting a familiar room</h2>
-        <p class="intro">A mobile robot maps an indoor space over 1,183 frames. Its fourth task takes it back to two familiar objects: the television from the first task and the door from the second.</p>
+        <div class="section-label" data-zh="实机实验">Real-robot study</div>
+        <h2 data-zh="重访熟悉的房间">Revisiting a familiar room</h2>
+        <p class="intro" data-zh="移动机器人在室内采集了 1,183 帧数据用于建图。到了第四个任务，它需要再次找到两个熟悉的物体：第一个任务中的电视和第二个任务中的门。">A mobile robot maps an indoor space over 1,183 frames. Its fourth task takes it back to two familiar objects: the television from the first task and the door from the second.</p>
         <figure class="paper-figure" id="figure-3">
-          <a href="./fig3-deployment.png" target="_blank" rel="noopener" aria-label="Open the full-resolution deployment figure">
-            <img src="./fig3-deployment.png" width="2047" height="974" loading="lazy" alt="The robot, its four tasks, and an indoor point-cloud map. Labels mark where each task starts, alongside the corresponding camera views.">
+          <a href="./fig3-deployment.png" target="_blank" rel="noopener" aria-label="Open the full-resolution deployment figure" data-zh-aria-label="查看实机实验原图">
+            <img src="./fig3-deployment.png" width="2047" height="974" loading="lazy" data-zh-alt="机器人、四个任务、标有任务起点的室内点云地图及对应的相机视角。" alt="The robot, its four tasks, and an indoor point-cloud map. Labels mark where each task starts, alongside the corresponding camera views.">
             <i data-icon="expand"></i>
           </a>
-          <figcaption><b>Figure 3.</b> The reconstructed environment and camera views from the four tasks.</figcaption>
+          <figcaption lang="en"><b>Figure 3.</b> The reconstructed environment and camera views from the four tasks.</figcaption>
+          <figcaption lang="zh-CN"><b>图 3.</b> 三维重建场景与四个任务中的相机视角。</figcaption>
         </figure>
         <div class="robot">
-          <div><h3>What comes back on board?</h3>
-            <p>At the final task switch, PORTER restores <strong>nine payloads</strong> from remote storage.</p>
-            <p>Compared with ConceptGraphs, the average number of locally resident payloads drops from <strong>278 to 114</strong>. Both achieve <strong>75% mRecall@3</strong>.</p>
+          <div><h3 data-zh="哪些数据需要再取回来？">What comes back on board?</h3>
+            <p lang="en">At the final task switch, PORTER restores <strong>nine payloads</strong> from remote storage.</p>
+            <p lang="zh-CN">最后一次任务切换时，PORTER 从远端取回了 <strong>9 个物体的载荷</strong>。</p>
+            <p lang="en">Compared with ConceptGraphs, the average number of locally resident payloads drops from <strong>278 to 114</strong>. Both achieve <strong>75% mRecall@3</strong>.</p>
+            <p lang="zh-CN">加入 PORTER 后，ConceptGraphs 在本地保留的载荷数量从平均 <strong>278 个降至 114 个</strong>，mRecall@3 仍为 <strong>75%</strong>。</p>
           </div>
-          <figure><a href="./residency.png" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot plot"><img src="./residency.png" width="2580" height="1245" loading="lazy" alt="Local payload counts increase between task switches and drop sharply for PORTER at frames 305, 610 and 910."></a>
-            <figcaption><b>Figure 4.</b> Local full payloads during replay. Persistent anchors are not counted.</figcaption></figure>
+          <figure><a href="./residency.png" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot plot" data-zh-aria-label="查看本地载荷数量变化原图"><img src="./residency.png" width="2580" height="1245" loading="lazy" data-zh-alt="本地载荷数量随建图增加，在第 305、610 和 910 帧切换任务时，PORTER 的本地载荷数量明显下降。" alt="Local payload counts increase between task switches and drop sharply for PORTER at frames 305, 610 and 910."></a>
+            <figcaption lang="en"><b>Figure 4.</b> Local full payloads during replay. Persistent anchors are not counted.</figcaption>
+            <figcaption lang="zh-CN"><b>图 4.</b> 回放过程中本地驻留的完整载荷数量，不计常驻锚点。</figcaption></figure>
         </div>
       </section>
     </section>
 
     <section class="article" id="citation">
-      <div class="section-label">Citation</div>
-      <div class="citation-header"><h2>BibTeX</h2><button id="copy"><i data-icon="copy"></i><span aria-live="polite">Copy BibTeX</span></button></div>
+      <div class="section-label" data-zh="引用">Citation</div>
+      <div class="citation-header"><h2>BibTeX</h2><button id="copy"><i data-icon="copy"></i><span data-zh="复制 BibTeX" aria-live="polite">Copy BibTeX</span></button></div>
       <pre><code id="bibtex">@inproceedings{chang2027porter,
   title     = {{PORTER}: Edge-Cloud Residency for Persistent {3D} Scene Graph Memory},
   author    = {Chang, Yue and Tian, Yifan and Peng, Jiajing and Huang, Dazhi and
@@ -191,7 +205,7 @@
 }</code></pre>
     </section>
   </main>
-  <footer class="wrap"><a href="#top" class="brand"><img src="./porter.svg" alt="" width="26" height="26">PORTER</a><span>ICLR 2027</span><a href="#top">Back to top <i data-icon="up"></i></a></footer>
+  <footer class="wrap"><a href="#top" class="brand"><img src="./porter.svg" alt="" width="26" height="26">PORTER</a><span>ICLR 2027</span><a href="#top"><span data-zh="返回顶部">Back to top</span><i data-icon="up"></i></a></footer>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <g id="laurel" fill="currentColor"><path d="M20 22C10 21 3.4 12 10.4 3.3 5 13.1 11.6 20 20 22Z"/><path d="M9.2 7.2C8.8 4.2 10.5 2.6 13.4 1.4 13.6 4.2 11.5 6.2 9.2 7.2ZM7.5 11C4.6 9.1 4.4 6.6 5.3 4.2 7.9 5.6 8.2 8.3 7.5 11ZM8.7 14.9C5.1 14.6 3.3 12.4 2.7 9.9 5.8 10.2 7.9 12.3 8.7 14.9ZM11.7 18.4C8.2 19.3 5.2 17.9 3.9 15.5 7.6 14.9 9.9 16.3 11.7 18.4ZM16.2 21.1C13.1 23.1 9.8 22.4 7.8 20.6 10.8 19 13.7 19.6 16.2 21.1ZM8.9 11.5C9.1 8.3 11.4 6.6 14 6.4 13.5 9.2 11.5 10.9 8.9 11.5ZM10.6 15.5C9.8 12.7 11.3 10.7 13.4 9.6 14.1 12.5 12.3 14.2 10.6 15.5ZM14.2 18.4C11.9 16.4 12.6 13.9 14 12.2 15.7 14 15.8 16.3 14.2 18.4ZM18.2 20.3C15.9 19.1 15.3 16.6 16.1 14.8 18.4 15.9 19.2 18 18.2 20.3Z"/></g>
   </defs></svg>
