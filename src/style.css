@@ -193,6 +193,7 @@ figcaption b { color:#384c55; font-weight:640 }
 #copy,footer a { display:flex; align-items:center; gap:8px }
 #copy i { font-size:16px }
 pre { margin-top:20px; border:1px solid #e2e9e8; border-radius:14px; background:#f6f9f9; padding:25px 28px; font:14px/1.8 ui-monospace,Consolas,monospace; color:#33464d; overflow:auto; tab-size:2 }
+#bibtex { white-space:pre-wrap; overflow-wrap:anywhere }
 footer { margin-top:74px; padding:25px 0 35px; gap:17px; border-top:1px solid var(--line); color:var(--muted); font-size:13px }
 footer .brand { font-size:16px; gap:6px }
 footer a:last-child { margin-left:auto }
