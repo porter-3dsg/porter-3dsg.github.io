@@ -7,30 +7,41 @@ document.querySelectorAll<HTMLElement>('[data-icon]').forEach(el => {
 })
 
 const labels = ['PORTER', 'Requirement/Byte', 'CLIP/Byte', 'Largest-First', 'Random']
-const bars = document.querySelector('#bars')!
-const checks = document.querySelector('#checks')!
+const bars = document.querySelector<HTMLElement>('#bars')!
+const slider = document.querySelector<HTMLInputElement>('#offload')!
+const output = document.querySelector<HTMLOutputElement>('#offload-value')!
+const maxRecall = Math.max(...results.flatMap(row => row.recall))
+const chartScale = Math.ceil(maxRecall / 5) * 5
+bars.style.setProperty('--reference', 10000 / chartScale + '%')
 for (const label of labels) {
   const row = document.createElement('div')
   row.className = 'bar'
   row.innerHTML = '<span>' + label + '</span><div><i></i></div><b></b>'
   bars.append(row)
 }
-for (const { offload, recall } of results) {
-  const button = document.createElement('button')
-  button.textContent = offload + '%'
-  button.onclick = () => {
-    for (const item of checks.children) item.setAttribute('aria-pressed', String(item === button))
-    recall.forEach((value, i) => {
-      const row = bars.children[i]
-      row.querySelector('i')!.style.width = value + '%'
-      row.querySelector('b')!.textContent = (value === 100 ? '100' : value.toFixed(2)) + '%'
-    })
-  }
-  checks.append(button)
+function showResults() {
+  const percent = slider.valueAsNumber
+  const tick = Math.round(percent * 50)
+  // The export stores the start of each run of identical measured values.
+  let index = results.length - 1
+  while (index > 0 && results[index].tick > tick) index--
+  output.value = percent + '%'
+  slider.setAttribute('aria-valuetext', output.value)
+  slider.style.setProperty('--progress', output.value)
+  results[index].recall.forEach((value, i) => {
+    const row = bars.children[i]
+    row.querySelector('i')!.style.width = value * 100 / chartScale + '%'
+    row.querySelector('b')!.textContent = (Number.isInteger(value) ? value : value.toFixed(2)) + '%'
+  })
 }
-checks.querySelectorAll('button').forEach(button => {
-  if (button.textContent === '91%') button.click()
-})
+slider.oninput = showResults
+for (const button of document.querySelectorAll<HTMLButtonElement>('#ticks button')) {
+  button.onclick = () => {
+    slider.value = button.value
+    showResults()
+  }
+}
+showResults()
 
 const copy = document.querySelector<HTMLButtonElement>('#copy')!
 const bib = document.querySelector('#bibtex')!

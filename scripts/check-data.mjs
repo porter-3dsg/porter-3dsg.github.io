@@ -23,11 +23,24 @@ for (const { targetLocalIds: target } of tasks) {
   assert.ok(target.reduce((sum, id) => sum + ids.get(id), 0) <= budget)
 }
 const rows = JSON.parse(read('src/data/compression.json'))
-assert.deepEqual(rows.map(row => row.offload), [50,60,75,85,91,95])
-for (const { recall } of rows) {
+assert.equal(rows[0].tick, 0)
+assert.ok(rows.at(-1).tick <= 5000)
+for (const [i, { tick, recall }] of rows.entries()) {
+  assert.ok(Number.isInteger(tick) && (!i || tick > rows[i - 1].tick))
   assert.equal(recall.length, 5)
-  assert.ok(recall.every(n => Number.isFinite(n) && n >= 0 && n <= 100))
+  // Relative recall can exceed Keep-All if a distractor leaves the candidate set.
+  assert.ok(recall.every(n => Number.isFinite(n) && n >= 0))
 }
-assert.deepEqual(rows.at(-1).recall, [85.25,24.59,19.67,14.75,4.26])
-assert.equal(rows.at(-2).recall[0], 100)
-console.log('OK:', cursor, 'points,', objects.length, 'objects,', tasks.length, 'tasks,', rows.length, 'checkpoints')
+const at = percent => rows.filter(r => r.tick <= Math.round(percent * 50)).at(-1).recall
+assert.deepEqual(at(0), [100,100,100,100,100])
+assert.equal(at(40)[1], 104.92)
+assert.deepEqual(at(50), [100,90.16,86.89,86.89,62.95])
+assert.deepEqual(at(60), [100,86.89,86.89,86.89,55.41])
+assert.deepEqual(at(75), [100,78.69,55.74,45.9,42.95])
+assert.deepEqual(at(85), [100,36.07,32.79,36.07,18.69])
+assert.equal(at(91)[0], 100)
+assert.equal(at(91.88)[0], 100)
+assert.equal(at(91.90)[0], 95.08)
+assert.deepEqual(at(95), [85.25,24.59,19.67,14.75,4.26])
+assert.deepEqual(at(100), [0,0,0,0,0])
+console.log('OK:', cursor, 'points,', objects.length, 'objects,', tasks.length, 'tasks, 5001 compression targets')

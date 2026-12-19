@@ -127,21 +127,55 @@
     <section id="results" class="article">
       <div class="section-label">Results</div>
       <h2>How much can be offloaded?</h2>
-      <p class="intro">On 25 JITOMA-Bench Tier 3 tasks, PORTER matches Keep-All mRecall@3 through <strong>91% payload-byte offloading</strong>. Choose a checkpoint to compare the five policies on the same ConceptGraphs maps.</p>
+      <p class="intro">On 25 JITOMA-Bench Tier 3 tasks, PORTER matches Keep-All mRecall@3 through <strong>91% payload-byte offloading</strong>. Drag the slider to compare five policies on the same ConceptGraphs maps.</p>
       <figure class="chart">
         <div class="chart-header"><h3>Relative mRecall@3</h3><span>% of Keep-All</span></div>
-        <div id="bars" aria-live="polite"></div>
-        <div class="checkpoints"><span>Payload bytes offloaded</span><div id="checks" role="group" aria-label="Offloading checkpoint"></div></div>
-        <figcaption>Values are normalized by Keep-All across tasks. A score of 100% means matching Keep-All, not perfect absolute recall.</figcaption>
-      </figure>
-      <div class="robot">
-        <div><div class="section-label">Real-robot study</div><h2>Revisiting a familiar room</h2>
-          <p>Across four tasks on a 1,183-frame robot recording, the final task returns to the television and door. At that switch, PORTER restores nine payloads from remote storage.</p>
-          <p>Compared with ConceptGraphs, the average number of locally resident payloads drops from <strong>278 to 114</strong>. Both achieve <strong>75% mRecall@3</strong>.</p>
+        <div id="bars"></div>
+        <div class="checkpoints">
+          <label for="offload">Payload bytes offloaded</label>
+          <output id="offload-value" for="offload">91%</output>
         </div>
-        <figure><a href="./residency.png" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot plot"><img src="./residency.png" width="2580" height="1245" loading="lazy" alt="Local payload counts increase between task switches and drop sharply for PORTER at frames 305, 610 and 910."></a>
-          <figcaption>Local full payloads during replay. Persistent anchors are not counted.</figcaption></figure>
-      </div>
+        <input id="offload" type="range" min="0" max="100" step="0.02" value="91" aria-controls="bars" aria-describedby="chart-note">
+        <div id="ticks" role="group" aria-label="Jump to an offloading ratio">
+          <button value="0" style="left:0%">0%</button>
+          <button value="25" style="left:25%">25%</button>
+          <button value="50" style="left:50%">50%</button>
+          <button value="60" style="left:60%">60%</button>
+          <button value="75" style="left:75%">75%</button>
+          <button value="85" style="left:85%">85%</button>
+          <button value="95" style="left:95%">95%</button>
+          <button value="100" style="left:100%">100%</button>
+        </div>
+        <figcaption id="chart-note">The marker on each bar shows Keep-All (100%). Removing distractors can briefly raise relative recall above 100%.</figcaption>
+      </figure>
+      <figure class="paper-figure" id="figure-2">
+        <a href="./fig2-compression.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution compression figure">
+          <img src="./fig2-compression.svg" width="3147" height="1000" loading="lazy" alt="Five recall curves as more object data is offloaded. At 95% offloading, PORTER retains 85% of Keep-All recall versus 25% for Requirement/Byte.">
+          <i data-icon="expand"></i>
+        </a>
+        <figcaption><b>Figure 2.</b> Task retention under progressive compression. The dashed lines compare policies at the same offloading ratios.</figcaption>
+      </figure>
+
+      <section id="robot-study">
+        <div class="section-label">Real-robot study</div>
+        <h2>Revisiting a familiar room</h2>
+        <p class="intro">A mobile robot maps an indoor space over 1,183 frames. Its fourth task takes it back to two familiar objects: the television from the first task and the door from the second.</p>
+        <figure class="paper-figure" id="figure-3">
+          <a href="./fig3-deployment.png" target="_blank" rel="noopener" aria-label="Open the full-resolution deployment figure">
+            <img src="./fig3-deployment.png" width="2047" height="974" loading="lazy" alt="The robot, its four tasks, and an indoor point-cloud map. Labels mark where each task starts, alongside the corresponding camera views.">
+            <i data-icon="expand"></i>
+          </a>
+          <figcaption><b>Figure 3.</b> The reconstructed environment and camera views from the four tasks.</figcaption>
+        </figure>
+        <div class="robot">
+          <div><h3>What comes back on board?</h3>
+            <p>At the final task switch, PORTER restores <strong>nine payloads</strong> from remote storage.</p>
+            <p>Compared with ConceptGraphs, the average number of locally resident payloads drops from <strong>278 to 114</strong>. Both achieve <strong>75% mRecall@3</strong>.</p>
+          </div>
+          <figure><a href="./residency.png" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot plot"><img src="./residency.png" width="2580" height="1245" loading="lazy" alt="Local payload counts increase between task switches and drop sharply for PORTER at frames 305, 610 and 910."></a>
+            <figcaption><b>Figure 4.</b> Local full payloads during replay. Persistent anchors are not counted.</figcaption></figure>
+        </div>
+      </section>
     </section>
 
     <section class="article" id="citation">

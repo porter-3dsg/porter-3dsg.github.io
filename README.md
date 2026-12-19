@@ -29,8 +29,10 @@ npm run dev
 - `src/scene.ts`：点云、动态裁剪、标注、拾取。拖动旋转，点击物体查看详情，双指或
   全屏滚轮缩放。画布聚焦时可用左右箭头、+、-、Home。普通滚轮留给网页滚动。
   WebGL 2 或浏览器 gzip 解码不可用时显示预览图。
-- `src/main.ts` 和 `src/data/compression.json`：Tier 3 的 6 个比较点。
-  数值为 25 个任务的 mRecall@3 均值与 Keep-All 对应均值之比（%），不是绝对准确率。
+- `src/main.ts` 和 `src/data/compression.json`：Tier 3 的 0–100% 卸载比例滑块，
+  步长 0.02 个百分点。可拖动、按左右键微调，或点刻度跳转。5,001 个采样点按
+  连续相同的两位小数结果合并存储，不插值。数值为 25 个任务的 mRecall@3 均值与
+  Keep-All 对应均值之比（%），不是绝对准确率；移除干扰项后可能超过 100%。
 
 ## 数据及复现
 
@@ -50,7 +52,8 @@ npm run build
 | 交互示例 | `../Porter_Viz_Paper/web/public/generated/room0`，45 个物体及 3 个预计算任务 |
 | 方法与实验文字 | arXiv:2609.33258 的作者信息及本地实验结果；正式发布前以录用终稿核对 |
 | 交互柱图 | `../Porter_CG/results/jitoma_tier3_residency/aggregate_oracle_dense_v2/aggregate_payload_byte_curves.csv` |
-| 实机图 | `../Porter_CG/results/agx_task_replay/agx_windows_comparison_large_fonts_v1/agx_local_objects.png` 原图 |
+| Fig. 2 & 3 | [预印本 Fig. 2](https://arxiv.org/html/2609.33258v1/tier3_policy.svg) 与 [Fig. 3](https://arxiv.org/html/2609.33258v1/realworld_big_v1_cropped.png)，保存在 `public/`，可点击查看原图 |
+| Fig. 4 | `../Porter_CG/results/agx_task_replay/agx_windows_comparison_large_fonts_v1/agx_local_objects.png` 原图 |
 
 网页保留早期可视化导出的目标集合（manifest 中为 `porter_treib`，35% payload 预算），
 只演示驻留变化，不在浏览器里运行新版 ISE 或测量网络。示例中 MiB 统计的是原始

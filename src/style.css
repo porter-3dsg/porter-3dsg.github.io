@@ -145,23 +145,39 @@ h3 { font-size:20px; letter-spacing:-.03em; line-height:1.35; font-weight:770 }
 .steps b { color:#2d414b; font-weight:630 }
 .chart { border:1px solid #dce4e3; border-radius:19px; padding:30px 38px 22px }
 .chart-header,.checkpoints,.citation-header { display:flex; align-items:center; justify-content:space-between; gap:15px }
-.chart-header span,.checkpoints>span { font-weight:550; font-size:13px; color:#4b5d63 }
+.chart-header span,.checkpoints label { font-weight:550; font-size:13px; color:#4b5d63 }
 #bars { margin:28px 0; display:grid; gap:18px }
 .bar { display:grid; grid-template-columns:155px 1fr 76px; align-items:center; gap:14px; font-size:14px; font-weight:500 }
 .bar b { text-align:right; font-size:14px; font-weight:620; font-variant-numeric:tabular-nums }
-.bar>div { background:#f1f5f5; border-radius:4px; overflow:hidden }
-.bar i { display:block; background:#a7bcc2; height:15px; border-radius:4px; transition:width .38s }
+.bar>div { position:relative; background:#f1f5f5; border-radius:4px }
+.bar>div::after { content:""; position:absolute; top:-2px; bottom:-2px; left:var(--reference); border-left:1px dashed #58716e }
+.bar i { display:block; background:#a7bcc2; height:15px; border-radius:4px; transition:width .09s linear }
 .bar:first-child { color:var(--teal); font-weight:760 }
 .bar:first-child i { background:var(--teal) }
 .bar:first-child b { font-weight:740 }
-.checkpoints { padding-top:20px; border-top:1px solid var(--line) }
-#checks { display:flex; flex-wrap:wrap; gap:6px }
-#checks button,#copy { border-radius:8px; border:1px solid #dde5e4; font-weight:570; font-size:13px; padding:7px 15px }
-#checks button:hover { border-color:#8ebeb4 }
-#checks button[aria-pressed=true] { color:white; background:#087e70; border-color:#087e70 }
-.chart figcaption { margin-top:22px; font-size:12px; text-align:left }
-.robot { display:grid; grid-template-columns:4fr 6fr; align-items:center; gap:40px; margin-top:86px }
-.robot h2 { font-size:32px }
+.checkpoints { padding-top:18px; border-top:1px solid var(--line) }
+.checkpoints label { font-size:14px; font-weight:620; color:var(--ink) }
+#offload-value { font-size:20px; font-weight:720; color:var(--teal); font-variant-numeric:tabular-nums }
+#offload { width:100%; display:block; appearance:none; margin:4px 0 0; height:30px; --progress:91%; background:linear-gradient(to right, var(--teal) var(--progress), #dfe8e6 var(--progress)) center/100% 5px no-repeat; cursor:ew-resize; touch-action:pan-y }
+#offload::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:var(--teal); border:3px solid white; box-shadow:0 0 0 1px #15988677,0 1px 4px #082f2a40 }
+#offload::-moz-range-thumb { width:13px; height:13px; border-radius:50%; background:var(--teal); border:3px solid white; box-shadow:0 0 0 1px #15988677,0 1px 4px #082f2a40 }
+#ticks { position:relative; margin-inline:9px; height:30px; font-size:12px; color:#61747b; font-variant-numeric:tabular-nums }
+#ticks button { position:absolute; transform:translateX(-50%); padding:6px 4px; font-weight:520 }
+#ticks button::before { position:absolute; top:0; left:50%; content:""; height:4px; border-left:1px solid #a2b8b4 }
+#ticks button:hover { color:var(--teal); text-decoration:underline; text-underline-offset:3px }
+#copy { border-radius:8px; border:1px solid #dde5e4; font-weight:570; font-size:13px; padding:7px 15px }
+.chart figcaption { margin-top:17px; font-size:12px; text-align:left }
+.paper-figure { margin-top:40px }
+.paper-figure a { position:relative; display:block; cursor:zoom-in }
+.paper-figure img { width:100%; height:auto }
+.paper-figure i { position:absolute; right:9px; top:9px; border:1px solid #dce5e2; border-radius:8px; background:#fffffff2; color:#344f55; padding:7px; opacity:0; transition:opacity .2s }
+.paper-figure a:is(:hover,:focus-visible) i { opacity:1 }
+.paper-figure figcaption { margin:14px auto 0; max-width:830px; text-wrap:balance }
+figcaption b { color:#384c55; font-weight:640 }
+#robot-study { margin-top:72px; padding-top:66px; border-top:1px solid var(--line) }
+#robot-study .paper-figure { margin-top:25px }
+.robot { display:grid; grid-template-columns:4fr 6fr; align-items:center; gap:40px; margin-top:48px }
+.robot h3 { font-size:24px }
 .robot p { font-size:15.5px; margin-top:14px }
 .robot img { width:100%; height:auto }
 .robot a { display:block; cursor:zoom-in }
@@ -200,7 +216,7 @@ footer a:last-child { margin-left:auto }
   .legend span { font-size:12px; gap:3px }
   .steps { gap:24px }
   .steps h3 { font-size:18px }
-  #checks button { padding:6px 11px }
+  #ticks button[value="95"] { display:none }
   .robot { grid-template-columns:1fr; gap:22px }
   .robot figure { max-width:720px; margin:auto }
 }
@@ -254,16 +270,22 @@ footer a:last-child { margin-left:auto }
   .chart { padding:20px 16px 16px }
   .chart-header h3 { font-size:18px }
   .chart-header span { font-size:12px }
-  .checkpoints { align-items:start; flex-direction:column; gap:10px; padding-top:16px }
-  #checks { width:100%; gap:4px }
-  #checks button { flex:1; padding:7px 3px; font-size:12px }
+  .checkpoints { padding-top:14px }
+  .checkpoints label { font-size:13px }
+  #offload-value { font-size:17px }
+  #ticks { font-size:11px }
+  .paper-figure { margin-top:26px }
+  .paper-figure figcaption { margin-top:9px; font-size:12px }
+  #robot-study { margin-top:54px; padding-top:45px }
   .bar { font-size:12px; grid-template-columns:110px 1fr 54px; gap:8px }
   .bar b { font-size:12px }
   .bar i { height:12px }
-  .robot { margin-top:52px }
+  .robot { margin-top:32px }
+  .robot h3 { font-size:21px }
   pre { font-size:12px; padding:18px }
 }
 @media(max-width:550px) {
+  #ticks button[value="60"],#ticks button[value="85"] { display:none }
   .nav { height:54px }
   .brand { font-size:16px }
   .brand img { width:25px; height:25px }
