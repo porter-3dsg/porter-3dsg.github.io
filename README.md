@@ -1,6 +1,8 @@
 # PORTER · ICLR 2027 项目页
 
-这是一个独立的英文静态网站。浏览器端使用 Three.js 渲染预计算的 Replica Room 0，
+[项目主页](https://porter-3dsg.github.io/) · [算法与 Fig. 2 复现](https://github.com/porter-3dsg/porter-3dsg)
+
+这是一个独立的中英文静态网站。浏览器端使用 Three.js 渲染预计算的 Replica Room 0，
 不需要 Python、在线 LLM、模型权重、GPU 服务器或其他 PORTER 仓库。开发和构建使用 Node.js 20.19+ 或 22.12+。
 
 ## 本地预览
@@ -20,8 +22,8 @@ npm run dev
 ## 内容与操作
 
 - `index.html`：标题、作者与单位、论文链接、正文、实机结果、引用及搜索元数据。
-  Paper 指向 OpenReview，arXiv 指向早期预印本。代码仓库未发布，当前的
-  `span.pill.pending` 不包含链接。发布时将它改成指向新地址的 `a.pill`。
+  Paper 指向 OpenReview，arXiv 指向早期预印本，Code 指向算法仓库。
+- `src/language.ts`：中英文切换及语言偏好。切换语言不会重置当前任务和图表滑块。
 - `src/style.css`：排版、配色、响应式布局。Inter、Manrope 由 npm 打包到本地。
 - `src/demo.ts`：任务切换、进度、物体信息和全屏。默认从 Cozy Reading → Art Display
   的 52% 暂停帧开始。选择任务将上一个目标集合视为起始集合；再点同一任务可重播。
@@ -69,11 +71,15 @@ npm run build
 淡色几何只提供位置参考，不代表把点云保存在 anchor 中。
 Room 0、Tier 3 和实机重放是三个独立场景/协议。
 
-## 发布前
+## GitHub Pages 部署
 
-1. 核对终稿题名、作者顺序与单位、BibTeX、指标，以及 Replica 派生点云的公开分发许可。
-2. 需要更换任务示例时，同步更新静态预览图 `public/scene/preview.webp`。
-3. `npm run build` 后将 **dist 的内容** 部署到任意静态站点即可，例如 GitHub Pages。
-   构建使用相对路径，允许站点部署在仓库名子路径下；不能双击 HTML 用 file:// 加载点云。
-   停止开发服务器后，使用 `npm run preview` 可在同一端口检查构建产物。
-4. 保留 `public/licenses/` 中 Three.js 和两款字体的许可。该仓库没有绑定远程或触发自动发布。
+在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+向 `main` 推送后，[部署工作流](.github/workflows/pages.yml) 使用 Node.js 22 依次执行
+`npm ci`、`npm run check:data` 和 `npm run build`，仅发布 `dist/` 的内容。
+不要从仓库根目录直接发布：浏览器无法直接执行 TypeScript，点云和插图路径也会不正确。
+可在 [Actions](https://github.com/porter-3dsg/porter-3dsg.github.io/actions/workflows/pages.yml)
+查看日志，或选择 `main` 手动运行。
+
+- 本地验证：构建后使用 `npm run preview -- --port 4188`，浏览器打开 http://localhost:4188/ 。
+- 发布前核对终稿题名、作者顺序与单位、BibTeX、指标，以及 [Replica 派生点云的使用与分发条件](https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE)。
+- 更换任务示例时，同步更新静态预览图 `public/scene/preview.webp`。保留 `public/licenses/` 中 Three.js 和两款字体的许可。
