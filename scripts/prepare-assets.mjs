@@ -13,8 +13,9 @@ mkdirSync(data, { recursive: true })
 mkdirSync(assets, { recursive: true })
 const json = (name, value) => writeFileSync(resolve(data, name + '.json'), JSON.stringify(value, null, 2) + '\n')
 const manifest = JSON.parse(readFileSync(resolve(scene, 'manifest.json')))
+// Room 0: the rug underneath the coffee table (38) inherited the table's caption.
 const objects = manifest.objects.map(({ id, caption, payloadBytes, pointOffset, pointCount }) =>
-  ({ id, caption, payloadBytes, pointOffset, pointCount }))
+  ({ id, caption: id === 36 ? 'rug' : caption, payloadBytes, pointOffset, pointCount }))
 // Website tasks have their own offline schedule (prepare-tasks.py).
 json('room', { objects })
 
