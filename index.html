@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>PORTER: Edge–Cloud Residency for Persistent 3D Scene Graph Memory</title>
+  <meta name="description" content="ICLR 2027 · Explore how PORTER moves 3D object data between a robot and the cloud as its tasks change. Interactive scene, method, and experiments.">
+  <meta property="og:title" content="PORTER: Edge–Cloud Residency for Persistent 3D Scene Graph Memory">
+  <meta property="og:description" content="What should a robot keep on board? Explore the interactive 3D scene from PORTER, ICLR 2027.">
+  <meta property="og:type" content="website">
+  <meta name="citation_title" content="PORTER: Edge-Cloud Residency for Persistent 3D Scene Graph Memory">
+  <meta name="citation_author" content="Yue Chang">
+  <meta name="citation_author" content="Yifan Tian">
+  <meta name="citation_author" content="Jiajing Peng">
+  <meta name="citation_author" content="Dazhi Huang">
+  <meta name="citation_author" content="Rufeng Chen">
+  <meta name="citation_author" content="Zhaofan Zhang">
+  <meta name="citation_author" content="Li Chen">
+  <meta name="citation_author" content="Sihong Xie">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <link rel="icon" href="./porter.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#demo">Skip to interactive demo</a>
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="./porter.svg" alt="" width="34" height="34">PORTER</a>
+      <nav aria-label="Page sections">
+        <a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="venue"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#laurel"/></svg>ICLR 2027<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#laurel"/></svg></div>
+      <h1 id="title"><span>PORTER:</span> Edge–Cloud Residency for<br class="desktop"> Persistent 3D Scene Graph Memory</h1>
+      <div class="authors">
+        <span>Yue Chang<sup>1</sup></span>
+        <span>Yifan Tian<sup>1</sup></span>
+        <span>Jiajing Peng<sup>2</sup></span>
+        <span>Dazhi Huang<sup>1</sup></span>
+        <span>Rufeng Chen<sup>1</sup></span>
+        <span>Zhaofan Zhang<sup>1</sup></span>
+        <span>Li Chen<sup>1</sup></span>
+        <span>Sihong Xie<sup>1,†</sup></span>
+      </div>
+      <div class="institutions">
+        <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
+        <span><sup>2</sup>Guangdong University of Technology</span>
+        <span><sup>†</sup>Corresponding author</span>
+      </div>
+      <div class="links">
+        <a class="pill primary" href="https://openreview.net/forum?id=KAHOmLtOMn" target="_blank" rel="noopener" aria-label="Paper on OpenReview"><i data-icon="paper"></i>Paper</a>
+        <a class="pill" href="https://arxiv.org/abs/2609.33258" target="_blank" rel="noopener" aria-label="Earlier preprint on arXiv"><i data-icon="arxiv"></i>arXiv</a>
+        <span class="pill pending"><i data-icon="github"></i>Code <span>coming soon</span></span>
+        <a class="pill" href="#citation"><i data-icon="quote"></i>BibTeX</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="demo" aria-label="Interactive 3D demo">
+      <div class="viewer" id="viewer">
+        <div class="stage">
+          <div class="viewport" id="viewport">
+            <img class="poster" src="./scene/preview.webp" alt="A cutaway 3D point cloud of the Replica living room during a task switch.">
+            <canvas id="scene" aria-label="Replica Room 0. Drag to orbit, select a point cloud to inspect an object." tabindex="0"></canvas>
+            <div id="pins" aria-hidden="true"></div>
+            <div id="tooltip" hidden></div>
+          </div>
+          <div class="tasks">
+            <div class="eyebrow"><span class="live"></span> Interactive demo</div>
+            <h2>Switch the task</h2>
+            <div id="tasks" role="group" aria-label="Select the robot's next task">
+              <button data-task="reading" aria-pressed="false"><i data-icon="book"></i>Cozy Reading</button>
+              <button data-task="hosting" aria-pressed="true"><i data-icon="people"></i>Welcome Guests</button>
+              <button data-task="departure" aria-pressed="false"><i data-icon="lock"></i>Secure the Room</button>
+            </div>
+            <div class="task-description" id="task-description"></div>
+          </div>
+          <div class="residency" aria-live="polite">
+            <div>Target on robot <b id="resident"></b></div>
+            <div class="meter"><span id="fill"></span></div>
+            <small id="bytes"></small>
+          </div>
+          <div class="tools" aria-label="Camera controls">
+            <button data-icon="reset" class="square" id="reset" title="Reset view" aria-label="Reset view"></button>
+            <button data-icon="expand" class="square" id="expand" title="Fullscreen" aria-label="Fullscreen"></button>
+          </div>
+          <aside class="inspect" id="inspect" hidden aria-live="polite">
+            <button id="close-object" aria-label="Close object details" data-icon="close"></button>
+            <span id="object-id"></span><strong id="object-name"></strong><small id="object-info"></small>
+          </aside>
+          <div class="hint"><i data-icon="orbit"></i><span id="hint">Drag to rotate &nbsp;·&nbsp; Click an object to inspect</span></div>
+          <div id="load" role="status">Loading 3D scene…</div>
+        </div>
+        <div class="transport">
+          <button class="play" id="play" aria-label="Play transition" title="Play transition" data-icon="play"></button>
+          <div class="sequence" id="sequence"></div>
+          <input type="range" id="time" min="0" max="1000" value="520" aria-label="Task transition progress">
+          <div class="legend">
+            <span class="push"><i data-icon="up"></i>Push <b id="push"></b></span>
+            <span class="pull"><i data-icon="down"></i>Pull <b id="pull"></b></span>
+            <span class="keep"><i data-icon="keep"></i>Keep <b id="keep"></b></span>
+          </div>
+        </div>
+      </div>
+      <p class="caption"><b>Replica · Room 0.</b> This precomputed replay shows payloads pushed to the cloud or pulled back to the robot. All 45 anchors stay local.</p>
+    </section>
+
+    <section id="method" class="article">
+      <div class="section-label">Method</div>
+      <h2>What should a robot keep on board?</h2>
+      <p class="intro">A robot may need a chair to set up a reading corner, a door to secure the room, and the same chair again tomorrow. Keeping every point cloud on board is expensive. Deleting it means rebuilding it later.</p>
+      <div class="steps">
+        <article><i data-icon="layers"></i><h3>Separate identity from detail</h3>
+          <p>Each object keeps a lightweight <b>anchor</b> on the robot. Its <b>payload</b>, including geometry and observation history, can move between the robot and the cloud.</p></article>
+        <article><i data-icon="support"></i><h3>Find irreplaceable support</h3>
+          <p>Two chairs can both provide seating, but neither can replace the only lamp. <b>Irreplaceable Support Erasure (ISE)</b> measures how much removing one payload weakens support for the task’s requirements.</p></article>
+        <article><i data-icon="switch"></i><h3>Update the working set</h3>
+          <p>PORTER repeatedly selects the smallest marginal ISE per byte and updates the scores. At a task switch, it pushes unneeded payloads and pulls missing ones for the new working set.</p></article>
+      </div>
+    </section>
+
+    <section id="results" class="article">
+      <div class="section-label">Results</div>
+      <h2>How much can be offloaded?</h2>
+      <p class="intro">On 25 JITOMA-Bench Tier 3 tasks, PORTER matches Keep-All mRecall@3 through <strong>91% payload-byte offloading</strong>. Choose a checkpoint to compare the five policies on the same ConceptGraphs maps.</p>
+      <figure class="chart">
+        <div class="chart-header"><h3>Relative mRecall@3</h3><span>% of Keep-All</span></div>
+        <div id="bars" aria-live="polite"></div>
+        <div class="checkpoints"><span>Payload bytes offloaded</span><div id="checks" role="group" aria-label="Offloading checkpoint"></div></div>
+        <figcaption>Values are normalized by Keep-All across tasks. A score of 100% means matching Keep-All, not perfect absolute recall.</figcaption>
+      </figure>
+      <div class="robot">
+        <div><div class="section-label">Real-robot study</div><h2>Revisiting a familiar room</h2>
+          <p>Across four tasks on a 1,183-frame robot recording, the final task returns to the television and door. At that switch, PORTER restores nine payloads from remote storage.</p>
+          <p>Compared with ConceptGraphs, the average number of locally resident payloads drops from <strong>278 to 114</strong>. Both achieve <strong>75% mRecall@3</strong>.</p>
+        </div>
+        <figure><a href="./residency.png" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot plot"><img src="./residency.png" width="2580" height="1245" loading="lazy" alt="Local payload counts increase between task switches and drop sharply for PORTER at frames 305, 610 and 910."></a>
+          <figcaption>Local full payloads during replay. Persistent anchors are not counted.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="article" id="citation">
+      <div class="section-label">Citation</div>
+      <div class="citation-header"><h2>BibTeX</h2><button id="copy"><i data-icon="copy"></i><span aria-live="polite">Copy BibTeX</span></button></div>
+      <pre><code id="bibtex">@inproceedings{chang2027porter,
+  title     = {{PORTER}: Edge-Cloud Residency for Persistent {3D} Scene Graph Memory},
+  author    = {Chang, Yue and Tian, Yifan and Peng, Jiajing and Huang, Dazhi and
+               Chen, Rufeng and Zhang, Zhaofan and Chen, Li and Xie, Sihong},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=KAHOmLtOMn}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#top" class="brand"><img src="./porter.svg" alt="" width="26" height="26">PORTER</a><span>ICLR 2027</span><a href="#top">Back to top <i data-icon="up"></i></a></footer>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <g id="laurel" fill="currentColor"><path d="M20 22C10 21 3.4 12 10.4 3.3 5 13.1 11.6 20 20 22Z"/><path d="M9.2 7.2C8.8 4.2 10.5 2.6 13.4 1.4 13.6 4.2 11.5 6.2 9.2 7.2ZM7.5 11C4.6 9.1 4.4 6.6 5.3 4.2 7.9 5.6 8.2 8.3 7.5 11ZM8.7 14.9C5.1 14.6 3.3 12.4 2.7 9.9 5.8 10.2 7.9 12.3 8.7 14.9ZM11.7 18.4C8.2 19.3 5.2 17.9 3.9 15.5 7.6 14.9 9.9 16.3 11.7 18.4ZM16.2 21.1C13.1 23.1 9.8 22.4 7.8 20.6 10.8 19 13.7 19.6 16.2 21.1ZM8.9 11.5C9.1 8.3 11.4 6.6 14 6.4 13.5 9.2 11.5 10.9 8.9 11.5ZM10.6 15.5C9.8 12.7 11.3 10.7 13.4 9.6 14.1 12.5 12.3 14.2 10.6 15.5ZM14.2 18.4C11.9 16.4 12.6 13.9 14 12.2 15.7 14 15.8 16.3 14.2 18.4ZM18.2 20.3C15.9 19.1 15.3 16.6 16.1 14.8 18.4 15.9 19.2 18 18.2 20.3Z"/></g>
+  </defs></svg>
+</body>
+</html>

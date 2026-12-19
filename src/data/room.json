@@ -1,0 +1,411 @@
+{
+  "objects": [
+    {
+      "id": 0,
+      "caption": "stool",
+      "payloadBytes": 661296,
+      "pointOffset": 0,
+      "pointCount": 13777
+    },
+    {
+      "id": 2,
+      "caption": "glowing candle",
+      "payloadBytes": 635376,
+      "pointOffset": 13777,
+      "pointCount": 13237
+    },
+    {
+      "id": 3,
+      "caption": "shelf bracket",
+      "payloadBytes": 324144,
+      "pointOffset": 27014,
+      "pointCount": 6753
+    },
+    {
+      "id": 4,
+      "caption": "wall art",
+      "payloadBytes": 1047264,
+      "pointOffset": 33767,
+      "pointCount": 21818
+    },
+    {
+      "id": 5,
+      "caption": "wooden door",
+      "payloadBytes": 933168,
+      "pointOffset": 55585,
+      "pointCount": 19441
+    },
+    {
+      "id": 6,
+      "caption": "decorative vase",
+      "payloadBytes": 308928,
+      "pointOffset": 75026,
+      "pointCount": 6436
+    },
+    {
+      "id": 7,
+      "caption": "wooden table",
+      "payloadBytes": 363936,
+      "pointOffset": 81462,
+      "pointCount": 7582
+    },
+    {
+      "id": 8,
+      "caption": "wooden crate",
+      "payloadBytes": 1210224,
+      "pointOffset": 89044,
+      "pointCount": 25213
+    },
+    {
+      "id": 9,
+      "caption": "window panel",
+      "payloadBytes": 929424,
+      "pointOffset": 114257,
+      "pointCount": 19363
+    },
+    {
+      "id": 12,
+      "caption": "round ottoman",
+      "payloadBytes": 709200,
+      "pointOffset": 133620,
+      "pointCount": 14775
+    },
+    {
+      "id": 13,
+      "caption": "decorative pillow",
+      "payloadBytes": 336336,
+      "pointOffset": 148395,
+      "pointCount": 7007
+    },
+    {
+      "id": 15,
+      "caption": "bowl or plate",
+      "payloadBytes": 251760,
+      "pointOffset": 155402,
+      "pointCount": 5245
+    },
+    {
+      "id": 16,
+      "caption": "white sofa",
+      "payloadBytes": 698976,
+      "pointOffset": 160647,
+      "pointCount": 14562
+    },
+    {
+      "id": 17,
+      "caption": "decorative pillow",
+      "payloadBytes": 63168,
+      "pointOffset": 175209,
+      "pointCount": 1316
+    },
+    {
+      "id": 18,
+      "caption": "light switch panel",
+      "payloadBytes": 174096,
+      "pointOffset": 176525,
+      "pointCount": 3627
+    },
+    {
+      "id": 19,
+      "caption": "digital thermostat",
+      "payloadBytes": 198672,
+      "pointOffset": 180152,
+      "pointCount": 4139
+    },
+    {
+      "id": 20,
+      "caption": "stack of books",
+      "payloadBytes": 161232,
+      "pointOffset": 184291,
+      "pointCount": 3359
+    },
+    {
+      "id": 25,
+      "caption": "shelf or ledge",
+      "payloadBytes": 148320,
+      "pointOffset": 187650,
+      "pointCount": 3090
+    },
+    {
+      "id": 27,
+      "caption": "decorative candle holder",
+      "payloadBytes": 185568,
+      "pointOffset": 190740,
+      "pointCount": 3866
+    },
+    {
+      "id": 29,
+      "caption": "window blind",
+      "payloadBytes": 678864,
+      "pointOffset": 194606,
+      "pointCount": 14143
+    },
+    {
+      "id": 30,
+      "caption": "vintage lantern",
+      "payloadBytes": 82896,
+      "pointOffset": 208749,
+      "pointCount": 1727
+    },
+    {
+      "id": 31,
+      "caption": "circular dish",
+      "payloadBytes": 91872,
+      "pointOffset": 210476,
+      "pointCount": 1914
+    },
+    {
+      "id": 32,
+      "caption": "throw blanket",
+      "payloadBytes": 898704,
+      "pointOffset": 212390,
+      "pointCount": 18723
+    },
+    {
+      "id": 33,
+      "caption": "decorative pillow",
+      "payloadBytes": 316320,
+      "pointOffset": 231113,
+      "pointCount": 6590
+    },
+    {
+      "id": 34,
+      "caption": "decorative pillow",
+      "payloadBytes": 557616,
+      "pointOffset": 237703,
+      "pointCount": 11617
+    },
+    {
+      "id": 35,
+      "caption": "decorative pillow",
+      "payloadBytes": 383904,
+      "pointOffset": 249320,
+      "pointCount": 7998
+    },
+    {
+      "id": 36,
+      "caption": "wooden coffee table",
+      "payloadBytes": 896304,
+      "pointOffset": 257318,
+      "pointCount": 18673
+    },
+    {
+      "id": 38,
+      "caption": "wooden coffee table",
+      "payloadBytes": 569808,
+      "pointOffset": 275991,
+      "pointCount": 11871
+    },
+    {
+      "id": 39,
+      "caption": "window with vertical blinds",
+      "payloadBytes": 1465248,
+      "pointOffset": 287862,
+      "pointCount": 30526
+    },
+    {
+      "id": 40,
+      "caption": "ceramic vase",
+      "payloadBytes": 402624,
+      "pointOffset": 318388,
+      "pointCount": 8388
+    },
+    {
+      "id": 41,
+      "caption": "artificial plant",
+      "payloadBytes": 164784,
+      "pointOffset": 326776,
+      "pointCount": 3433
+    },
+    {
+      "id": 42,
+      "caption": "armchair",
+      "payloadBytes": 1380432,
+      "pointOffset": 330209,
+      "pointCount": 28759
+    },
+    {
+      "id": 43,
+      "caption": "ceiling light fixture",
+      "payloadBytes": 673920,
+      "pointOffset": 358968,
+      "pointCount": 14040
+    },
+    {
+      "id": 45,
+      "caption": "cozy armchair",
+      "payloadBytes": 1398144,
+      "pointOffset": 373008,
+      "pointCount": 29128
+    },
+    {
+      "id": 48,
+      "caption": "decorative pillow",
+      "payloadBytes": 327408,
+      "pointOffset": 402136,
+      "pointCount": 6821
+    },
+    {
+      "id": 50,
+      "caption": "light fixture",
+      "payloadBytes": 556704,
+      "pointOffset": 408957,
+      "pointCount": 11598
+    },
+    {
+      "id": 51,
+      "caption": "decorative pillow",
+      "payloadBytes": 362400,
+      "pointOffset": 420555,
+      "pointCount": 7550
+    },
+    {
+      "id": 52,
+      "caption": "white couch",
+      "payloadBytes": 1036800,
+      "pointOffset": 428105,
+      "pointCount": 21600
+    },
+    {
+      "id": 53,
+      "caption": "window blind",
+      "payloadBytes": 879072,
+      "pointOffset": 449705,
+      "pointCount": 18314
+    },
+    {
+      "id": 54,
+      "caption": "plant pot",
+      "payloadBytes": 190224,
+      "pointOffset": 468019,
+      "pointCount": 3963
+    },
+    {
+      "id": 55,
+      "caption": "layered mousse cake",
+      "payloadBytes": 45024,
+      "pointOffset": 471982,
+      "pointCount": 938
+    },
+    {
+      "id": 56,
+      "caption": "waste bin",
+      "payloadBytes": 530256,
+      "pointOffset": 472920,
+      "pointCount": 11047
+    },
+    {
+      "id": 58,
+      "caption": "cushion or pillow",
+      "payloadBytes": 270912,
+      "pointOffset": 483967,
+      "pointCount": 5644
+    },
+    {
+      "id": 59,
+      "caption": "sticky note",
+      "payloadBytes": 135456,
+      "pointOffset": 489611,
+      "pointCount": 2822
+    },
+    {
+      "id": 60,
+      "caption": "room divider",
+      "payloadBytes": 89136,
+      "pointOffset": 492433,
+      "pointCount": 1857
+    }
+  ],
+  "tasks": [
+    {
+      "id": "reading",
+      "title": "Cozy Reading",
+      "description": "Set up a comfortable place to read with suitable seating, books, a table, warm lighting, and a soft cushion.",
+      "requirements": [
+        "a cozy armchair for reading",
+        "a stack of books to read",
+        "a wooden coffee table for a book or drink",
+        "a vintage lantern for reading",
+        "a soft decorative pillow for comfortable reading"
+      ],
+      "targetLocalIds": [
+        7,
+        13,
+        15,
+        20,
+        30,
+        33,
+        35,
+        36,
+        38,
+        42,
+        45,
+        48,
+        52,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "hosting",
+      "title": "Welcome Guests",
+      "description": "Prepare the lounge for guests with shared seating, cushions, extra seats, a clear table, daylight, and welcoming decor.",
+      "requirements": [
+        "a white couch for guests",
+        "decorative pillows or cushions for the seating area",
+        "a round ottoman for extra seating",
+        "a wooden coffee table for serving guests",
+        "window blinds that can be opened for daylight",
+        "a decorative vase for the lounge"
+      ],
+      "targetLocalIds": [
+        0,
+        6,
+        7,
+        12,
+        13,
+        15,
+        16,
+        29,
+        33,
+        35,
+        36,
+        38,
+        40,
+        41,
+        48,
+        53,
+        58
+      ]
+    },
+    {
+      "id": "departure",
+      "title": "Secure the Room",
+      "description": "Prepare the room before leaving by closing it for privacy, securing the door, checking that the lights are off, setting the temperature, and finishing the cleanup.",
+      "requirements": [
+        "window blinds that can be closed for privacy",
+        "a wooden door for securing the room",
+        "a light switch panel for turning off the lights",
+        "a digital thermostat for setting the room temperature",
+        "a ceiling light fixture to verify the lights are off",
+        "a waste bin for the final cleanup"
+      ],
+      "targetLocalIds": [
+        2,
+        5,
+        15,
+        18,
+        19,
+        29,
+        38,
+        39,
+        43,
+        50,
+        53,
+        56
+      ]
+    }
+  ],
+  "budget": 8304071,
+  "sourcePolicy": "porter_treib"
+}
