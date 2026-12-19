@@ -1,18 +1,13 @@
 import room from './data/room.json'
+import { tasks } from './data/tasks.json'
 import { icon } from './icons'
 import type { RoomView } from './scene'
 
-export type Task = typeof room.tasks[number]
+export type Task = typeof tasks[number]
 export type Action = 'keep' | 'push' | 'pull' | 'remote'
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
-const tasks = room.tasks
 const totalBytes = room.objects.reduce((sum, o) => sum + o.payloadBytes, 0)
 const mib = (bytes: number) => (bytes / 1048576).toFixed(2)
-const summaries: Record<string, string> = {
-  reading: 'Find a comfortable chair, a book and a reading light.',
-  hosting: 'Find a sofa, extra seats and a table for guests.',
-  departure: 'Close the blinds, secure the door and check the lights.',
-}
 const actionText = { keep: 'Keep on robot', push: 'Push to cloud', pull: 'Pull to robot', remote: 'Stay in cloud' }
 
 export function actions(from: Task, to: Task): Action[] {
@@ -49,8 +44,8 @@ export async function demo() {
   function showTransition() {
     roles = actions(from, to)
     get('sequence').innerHTML = from.title + icon('right') + to.title
-    get('task-description').textContent = summaries[to.id]
-    const bytes = room.objects.reduce((sum, o) => sum + (to.targetLocalIds.includes(o.id) ? o.payloadBytes : 0), 0)
+    get('task-description').textContent = to.description
+    const bytes = to.targetBytes
     get('resident').textContent = to.targetLocalIds.length + ' / ' + room.objects.length + ' payloads'
     get('fill').style.width = (100 * bytes / totalBytes) + '%'
     get('bytes').textContent = mib(bytes) + ' of ' + mib(totalBytes) + ' MiB on board'

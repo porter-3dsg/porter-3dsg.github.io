@@ -15,9 +15,8 @@ const json = (name, value) => writeFileSync(resolve(data, name + '.json'), JSON.
 const manifest = JSON.parse(readFileSync(resolve(scene, 'manifest.json')))
 const objects = manifest.objects.map(({ id, caption, payloadBytes, pointOffset, pointCount }) =>
   ({ id, caption, payloadBytes, pointOffset, pointCount }))
-const tasks = manifest.tasks.map(({ id, title, description, requirements, targetLocalIds }) =>
-  ({ id, title, description, requirements: requirements.map(r => r.text), targetLocalIds }))
-json('room', { objects, tasks, budget: manifest.scheduling.budgetBytes, sourcePolicy: manifest.tasks[0].schedule.policy })
+// Website tasks have their own offline schedule (prepare-tasks.py).
+json('room', { objects })
 
 // Preserve the original object offsets; separate the architectural shell for cutaway rendering.
 // Each point is 3 signed millimetre coordinates followed by R, G, B and an object index.

@@ -23,9 +23,10 @@ npm run dev
   Paper 指向 OpenReview，arXiv 指向早期预印本。代码仓库未发布，当前的
   `span.pill.pending` 不包含链接。发布时将它改成指向新地址的 `a.pill`。
 - `src/style.css`：排版、配色、响应式布局。Inter、Manrope 由 npm 打包到本地。
-- `src/demo.ts`：任务切换、进度、物体信息和全屏。默认从 Cozy Reading → Welcome Guests
+- `src/demo.ts`：任务切换、进度、物体信息和全屏。默认从 Cozy Reading → Art Display
   的 52% 暂停帧开始。选择任务将上一个目标集合视为起始集合；再点同一任务可重播。
   Push = 旧集合减新集合，Pull 反之，Keep 为交集，不包含双方均在云端的物体。
+  默认切换时 Push 13、Pull 12、Keep 2；墙上画作、扶手椅和茶几是三种操作的示例。
 - `src/scene.ts`：点云、动态裁剪、标注、拾取。拖动旋转，点击物体查看详情，双指或
   全屏滚轮缩放。画布聚焦时可用左右箭头、+、-、Home。普通滚轮留给网页滚动。
   WebGL 2 或浏览器 gzip 解码不可用时显示预览图。
@@ -43,20 +44,26 @@ npm run check:data
 npm run build
 ```
 
-如需在原作者工作空间重新生成点云与比较点，可在本目录执行
-`node scripts/prepare-assets.mjs`。可选的两个位置参数依次为场景导出目录和实验 results 目录。
-该脚本会覆盖本仓库里对应的生成文件，不会改动源仓库。
+以下仅用于原作者工作空间，导出不会改动源仓库：
+
+- 重新打包点云与比较曲线：`node scripts/prepare-assets.mjs`。两个可选参数依次为
+  场景导出目录和实验 results 目录。此步骤不改动任务。
+- 重新计算网站任务：在有 OpenCLIP 权重缓存的 `reshot` 环境里运行
+  `HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 python scripts/prepare-tasks.py`。
+  从 `../Porter_Viz_Paper/configs/room0_demo.json` 读取快照、配置及阅读和离开任务，
+  Art Display 的五条需求定义在脚本中。沿用原有物体特征，仅在 CPU 上编码文本、
+  运行 `../Porter` 的调度并导出 `src/data/tasks.json`。改动后运行 `npm run check:data`。
 
 | 页面内容 | 来源 |
 | --- | --- |
-| 交互示例 | `../Porter_Viz_Paper/web/public/generated/room0`，45 个物体及 3 个预计算任务 |
+| 交互示例 | `../Porter_Viz_Paper/web/public/generated/room0` 的 45 个物体，三个任务另行预计算 |
 | 方法与实验文字 | arXiv:2609.33258 的作者信息及本地实验结果；正式发布前以录用终稿核对 |
 | 交互柱图 | `../Porter_CG/results/jitoma_tier3_residency/aggregate_oracle_dense_v2/aggregate_payload_byte_curves.csv` |
 | Fig. 2 & 3 | [预印本 Fig. 2](https://arxiv.org/html/2609.33258v1/tier3_policy.svg) 与 [Fig. 3](https://arxiv.org/html/2609.33258v1/realworld_big_v1_cropped.png)，保存在 `public/`，可点击查看原图 |
 | Fig. 4 | `../Porter_CG/results/agx_task_replay/agx_windows_comparison_large_fonts_v1/agx_local_objects.png` 原图 |
 
-网页保留早期可视化导出的目标集合（manifest 中为 `porter_treib`，35% payload 预算），
-只演示驻留变化，不在浏览器里运行新版 ISE 或测量网络。示例中 MiB 统计的是原始
+三个任务使用 `porter_treib_log_survival`，预算为完整 payload 字节数的 35%，
+每条需求取 top-5，阈值 0.2。浏览器只重放驻留变化，不运行 ISE 或测量网络。示例中 MiB 统计的是原始
 `pcd_np` 和 `pcd_color_np`，不是网页压缩包、实机传输字节或进程 RAM。
 背景去除了天花板；前景保留原点位数量及对应关系，显示坐标量化到毫米。
 淡色几何只提供位置参考，不代表把点云保存在 anchor 中。

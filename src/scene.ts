@@ -11,18 +11,17 @@ export interface RoomView {
   reset(): void
 }
 
-// Same frozen map, target sets and vertical Push/Pull metaphor as Porter_Viz_Paper.
+// Same frozen map and vertical Push/Pull metaphor as Porter_Viz_Paper.
 // Use a single cutaway view and draw only when the camera or timeline changes.
 const objects = room.objects
 const actions = { remote: 0, keep: 1, push: 2, pull: 3 }
 const callouts = {
-  push: [45, 16, 5, 52, 12, 56, 20, 42],
-  pull: [12, 5, 45, 16, 56, 42, 20],
-  keep: [38, 7, 33, 15],
+  push: [45, 4, 5],
+  pull: [4, 5, 45],
+  keep: [38],
 }
 const names: Record<number, string> = {
-  5: 'Door', 12: 'Ottoman', 16: 'Sofa', 38: 'Coffee table', 45: 'Armchair',
-  52: 'Couch', 56: 'Waste bin', 7: 'Table', 33: 'Pillow', 20: 'Books',
+  4: 'Wall art', 5: 'Door', 38: 'Coffee table', 45: 'Armchair',
 }
 const vertexShader = `
   attribute vec3 rgb;
@@ -164,12 +163,16 @@ export async function createRoom(canvas: HTMLCanvasElement, onSelect: (index: nu
       anchor.project(camera)
       const x = (1 + anchor.x) * width / 2, y = (1 - anchor.y) * height / 2
       // Avoid overlaps at intermediate widths as labels move with the camera.
-      const w = width < 520 ? 44 : 59
-      let lead = width < 520 ? 24 : 46
-      if (roles[index] === 'keep') lead *= 0.65
-      const blocked = () => occupied.some(b => Math.abs(b.x - x) < w + b.w && Math.abs(b.y - (y - lead)) < 38)
-      while (blocked() && y > lead + 36) lead += 19
-      element.hidden = focus >= 0 || x < w || x > width - w || y < lead + 36 || y > height - 12
+      const compact = width < 520
+      const w = compact ? 44 : 59
+      const gap = compact ? 29 : 38
+      const preferred = roles[index] === 'keep' ? (compact ? 11 : 30) : (compact ? 24 : 46)
+      // Shorten the leader for high objects such as the picture on the wall.
+      let lead = Math.min(y - gap, preferred)
+      const blocked = () => occupied.some(b => Math.abs(b.x - x) < w + b.w && Math.abs(b.y - (y - lead)) < gap)
+      while (blocked() && y > lead + gap) lead += gap / 2
+      element.hidden = focus >= 0 || x < w || x > width - w || y > height - 12
+        || lead < 8 || y < lead + gap || blocked()
       if (element.hidden) continue
       element.style.left = x + 'px'
       element.style.top = (y - lead) + 'px'

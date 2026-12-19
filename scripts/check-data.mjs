@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url))
-const { objects, tasks, budget } = JSON.parse(read('src/data/room.json'))
+const { objects } = JSON.parse(read('src/data/room.json'))
+const { tasks, budget, sourcePolicy } = JSON.parse(read('src/data/tasks.json'))
 const cloud = gunzipSync(read('public/scene/room.bin'))
 const ids = new Map(objects.map(o => [o.id, o.payloadBytes]))
 assert.equal(ids.size, 45)
@@ -16,12 +17,18 @@ for (const [index, obj] of objects.entries()) {
 }
 assert.ok(cursor < cloud.length / 10)
 for (; cursor < cloud.length / 10; cursor++) assert.equal(cloud[10 * cursor + 9], 255)
-assert.deepEqual(tasks.map(t => t.id), ['reading', 'hosting', 'departure'])
-for (const { targetLocalIds: target } of tasks) {
+assert.deepEqual(tasks.map(t => t.id), ['reading', 'gallery', 'departure'])
+assert.equal(sourcePolicy, 'porter_treib_log_survival')
+assert.equal(budget, Math.floor(objects.reduce((sum, o) => sum + o.payloadBytes, 0) * 0.35))
+for (const { targetLocalIds: target, targetBytes } of tasks) {
   assert.equal(new Set(target).size, target.length)
   assert.ok(target.every(id => ids.has(id)))
-  assert.ok(target.reduce((sum, id) => sum + ids.get(id), 0) <= budget)
+  assert.equal(target.reduce((sum, id) => sum + ids.get(id), 0), targetBytes)
+  assert.ok(targetBytes <= budget)
 }
+const [reading, gallery] = tasks.map(t => t.targetLocalIds)
+assert.deepEqual(reading.filter(id => gallery.includes(id)), [15, 38])
+assert.ok(gallery.includes(4) && !gallery.includes(16) && !gallery.includes(52))
 const rows = JSON.parse(read('src/data/compression.json'))
 assert.equal(rows[0].tick, 0)
 assert.ok(rows.at(-1).tick <= 5000)
