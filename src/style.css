@@ -92,9 +92,8 @@ a.primary:hover { color:white; background:#096d60; border-color:#096d60 }
 .residency { position:absolute; bottom:34px; left:32px; width:216px; color:#4c6066; font-size:12px; font-variant-numeric:tabular-nums }
 .residency>div:first-child { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .residency b { font-weight:650; color:#263a41 }
-.meter { margin:8px 0 4px; height:5px; border-radius:4px; background:#dbe7e4; overflow:hidden }
+.meter { margin-top:8px; height:5px; border-radius:4px; background:#dbe7e4; overflow:hidden }
 .meter span { display:block; height:100%; background:var(--teal); transition:width .35s }
-.residency small { font-size:11px; color:#586d71 }
 .viewer:not(.ready) .residency, .viewer.static .residency { display:none }
 .tools { position:absolute; right:20px; top:20px; display:flex; gap:8px; z-index:3 }
 .square { width:36px; height:36px; border-radius:10px; border:1px solid #dce5e2; background:#ffffffeb; display:grid; place-items:center; color:#45585d; font-size:17px }
@@ -151,6 +150,27 @@ h3 { font-size:20px; letter-spacing:-.03em; line-height:1.35; font-weight:770 }
 .steps h3 { margin:12px 0 10px }
 .steps p { font-size:15px }
 .steps b { color:#2d414b; font-weight:630 }
+.plan { margin-top:32px; border:1px solid #d6e5e1; border-radius:19px; padding:25px 30px 20px; background:linear-gradient(115deg,#f5faf9,#fcfdfd) }
+.plan-header,.plan-header a,.plan-rule b,.plan-output>div { display:flex; align-items:center }
+.plan-header { justify-content:space-between; gap:10px; flex-wrap:wrap }
+.plan-header a { gap:5px; font-size:13px; color:#456662 }
+.plan-header a b { color:var(--teal); font-weight:650 }
+.plan-header a:hover b { text-decoration:underline }
+.plan-header i { font-size:15px; color:var(--teal) }
+.plan-flow { display:grid; grid-template-columns:1.22fr auto 1.38fr auto .91fr; gap:22px; align-items:center; margin:22px 0 }
+.connector { color:#83a8a0; font-size:25px }
+.plan .eyebrow { margin-bottom:9px; color:#437067 }
+.plan p { font-size:14px; line-height:1.6 }
+.plan-input p+p { margin-top:6px }
+.plan-rule { padding:20px; background:#105b52; border-radius:13px; text-align:center }
+.plan-rule b { justify-content:center; gap:7px; font:730 18px/1.35 var(--title); letter-spacing:-.02em; color:white }
+.plan-rule i { color:#92e6cf; font-size:19px }
+.plan-rule p { margin-top:8px; color:#e2f5f1; text-wrap:balance }
+.plan-output>div:not(.eyebrow) { gap:7px; font-size:14px; font-weight:550; line-height:1.8 }
+.plan-output i { font-size:17px }
+.plan-output b { margin-left:auto; font-size:16px; font-variant-numeric:tabular-nums }
+.plan figcaption { border-top:1px solid #dbe9e5; padding-top:15px; text-align:left; text-wrap:pretty }
+.plan figcaption b { font-weight:610; color:#34545a }
 .chart { border:1px solid #dce4e3; border-radius:19px; padding:30px 38px 22px }
 .chart-header,.checkpoints,.citation-header { display:flex; align-items:center; justify-content:space-between; gap:15px }
 .chart-header span,.checkpoints label { font-weight:550; font-size:13px; color:#4b5d63 }
@@ -224,6 +244,10 @@ footer a:last-child { margin-left:auto }
   .transport { gap:12px }
   .legend span { font-size:12px; gap:3px }
   .steps { gap:24px }
+  .plan { padding:22px }
+  .plan-flow { gap:12px }
+  .plan-rule { padding:16px 12px }
+  .plan-rule b { font-size:16px }
   .steps h3 { font-size:18px }
   #ticks button[value="95"] { display:none }
   .robot { grid-template-columns:1fr; gap:22px }
@@ -275,6 +299,16 @@ footer a:last-child { margin-left:auto }
   .steps i { position:absolute; left:0; top:19px; font-size:22px }
   .steps h3 { margin:0 0 6px }
   .steps p,.robot p { font-size:14px }
+  .plan { padding:20px; margin-top:24px }
+  .plan-flow { grid-template-columns:1fr; gap:9px; margin:18px 0 }
+  .plan-input p+p { margin-top:3px }
+  .connector { justify-self:center; transform:rotate(90deg); font-size:19px }
+  .plan-output { display:grid; grid-template-columns:repeat(3,1fr); text-align:center }
+  .plan-output .eyebrow { grid-column:1/-1 }
+  .plan-output>div:not(.eyebrow) { flex-direction:column-reverse; gap:1px; font-size:12px; line-height:1.4 }
+  .plan-output .pull,.plan-output .push { border-left:1px solid var(--line) }
+  .plan-output b { margin:0; font-size:20px }
+  .plan-output i { display:none }
   .chart { padding:20px 16px 16px }
   .chart-header h3 { font-size:18px }
   .chart-header span { font-size:12px }

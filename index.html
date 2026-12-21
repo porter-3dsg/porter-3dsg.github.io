@@ -84,8 +84,7 @@
           </div>
           <div class="residency" aria-live="polite">
             <div><span data-zh="本地驻留目标">Target on robot</span><b id="resident"></b></div>
-            <div class="meter"><span id="fill"></span></div>
-            <small id="bytes"></small>
+            <div class="meter" aria-hidden="true"><span id="fill"></span></div>
           </div>
           <div class="tools" aria-label="Camera controls" data-zh-aria-label="视角控制">
             <button data-icon="reset" class="square" id="reset" title="Reset view" aria-label="Reset view" data-zh-title="重置视角" data-zh-aria-label="重置视角"></button>
@@ -93,7 +92,7 @@
           </div>
           <aside class="inspect" id="inspect" hidden aria-live="polite">
             <button id="close-object" aria-label="Close object details" data-zh-aria-label="关闭物体详情" data-icon="close"></button>
-            <span id="object-id"></span><strong id="object-name"></strong><small id="object-info"></small>
+            <span id="object-id"></span><strong id="object-name"></strong><small data-zh="锚点始终保留在本地">Anchor stays on the robot</small>
           </aside>
           <div class="hint"><i data-icon="orbit"></i><span id="hint">Drag to rotate &nbsp;·&nbsp; Click an object to inspect</span></div>
           <div id="load" role="status">Loading 3D scene…</div>
@@ -115,22 +114,50 @@
     <section id="method" class="article">
       <div class="section-label" data-zh="方法">Method</div>
       <h2 data-zh="记忆不断增长，机器人该把什么留在本地？">What should a robot keep on board?</h2>
-      <p class="intro" lang="en">Over months or years of operation, a robot keeps gathering observations, but its onboard memory is finite. Even if each task needs only a few objects, their point clouds and images accumulate. Deleting that data can mean mapping the same objects all over again. PORTER separates <strong>what the robot remembers</strong> from <strong>what it needs on board right now</strong>.</p>
-      <p class="intro" lang="zh-CN">机器人连续工作几个月，甚至几年，新的观测源源不断，本地存储空间却是有限的。即使每次任务只涉及少数物体，累积的点云和图像也会逐渐占满空间。可一旦删掉这些数据，下次用到时又得重新观测和建图。PORTER 的出发点是：<strong>长期记住一个物体，不必一直把它的全部细节留在本地。</strong></p>
+      <p class="intro" lang="en">Over months or years, a robot keeps gathering observations, but its onboard memory is finite. PORTER separates <strong>what the robot remembers</strong> from <strong>what it needs on board right now</strong>.</p>
+      <p class="intro" lang="zh-CN">机器人连续工作几个月甚至几年，观测不断积累，机载内存却是有限的。PORTER 的出发点是：<strong>长期记住一个物体，不必一直把它的全部细节留在本地。</strong></p>
       <div class="steps">
-        <article><i data-icon="layers"></i><h3 data-zh="卸载细节，保留物体身份">Keep a record of every object</h3>
-          <p lang="en">Each object in the 3D scene graph has a small <b>anchor</b> on the robot. It holds the object’s identity and enough information to find it again. The larger <b>payload</b>, such as its point cloud and past images, can move to the cloud.</p>
-          <p lang="zh-CN">三维场景图中的每个物体都在本地保留一个轻量的<b>锚点（Anchor）</b>，记录物体的身份和检索信息。占空间的点云、历史图像等<b>载荷（Payload）</b>可以移到云端，机器人依然能找到这个物体。</p>
+        <article><i data-icon="layers"></i><h3 data-zh="记住物体，按需取回细节">Keep the identity</h3>
+          <p lang="en">A small <b>anchor</b> keeps each object’s ID and embedding on the robot. Its <b>payload</b>, such as a point cloud or past images, can move to remote storage.</p>
+          <p lang="zh-CN">每个物体都在本地保留一个轻量<b>锚点（Anchor）</b>，记录 ID 和嵌入向量。点云、历史图像等<b>载荷（Payload）</b>则可以移到远端。</p>
         </article>
-        <article><i data-icon="support"></i><h3 data-zh="还有别的物体能替代它吗？">What would the task lose?</h3>
-          <p lang="en">A reading corner needs a seat. If both a chair and a sofa are available, offloading the chair’s data may cost little. If the chair is the last option, the cost is much higher. <b>Irreplaceable Support Erasure (ISE)</b> measures this loss for each task requirement.</p>
-          <p lang="zh-CN">布置阅读角需要一个座位。有沙发可选时，卸载扶手椅的数据影响很小；如果只剩这把椅子，代价就大得多。<b>不可替代支持损失（ISE）</b>衡量的就是：卸载一个物体的载荷后，当前任务的各项需求会失去多少支持。</p>
+        <article><i data-icon="support"></i><h3 data-zh="从相关性到不可替代性">Look beyond relevance</h3>
+          <p lang="en">A chair and a sofa both match “a seat.” Losing one matters much more once the other is gone. <b>Irreplaceable Support Erasure (ISE)</b> measures that loss across the task’s requirements.</p>
+          <p lang="zh-CN">椅子和沙发都能满足“找个座位”。一旦卸载沙发，再卸载椅子的代价就大得多。<b>不可替代支持损失（ISE）</b>衡量的正是各项任务需求因此失去的支持。</p>
         </article>
-        <article><i data-icon="switch"></i><h3 data-zh="随任务调整本地记忆">Make room for the next task</h3>
-          <p lang="en">PORTER first selects the payload with the smallest increase in ISE per byte freed. It reassesses the remaining options after each choice. When the task changes, it sends unneeded payloads to the cloud and retrieves those needed locally.</p>
-          <p lang="zh-CN">同样释放一字节空间，卸载谁的代价最小？PORTER 每选出一个载荷，就重新计算其余载荷的卸载代价。任务切换时，机器人把暂时不用的载荷推到云端，再取回新任务需要的载荷。</p>
+        <article><i data-icon="switch"></i><h3 data-zh="随场景规模扩展">Scale to larger maps</h3>
+          <p lang="en">PORTER scans object embeddings, then re-ranks at most <b>K candidates per requirement</b>. For fixed K, embedding dimension and requirement count, planning time scales linearly with object count.</p>
+          <p lang="zh-CN">PORTER 扫描物体嵌入后，每项需求最多取 <b>K 个候选物体</b>参与重排。当 K、嵌入维度和需求数固定时，调度时间随物体数线性增长。</p>
         </article>
       </div>
+
+      <figure class="plan" aria-labelledby="plan-title">
+        <div class="plan-header">
+          <h3 id="plan-title" data-zh="从当前任务到驻留计划">From task to residency plan</h3>
+          <a href="#demo"><span id="plan-from"></span><i data-icon="right"></i><b id="plan-task"></b><i data-icon="up"></i></a>
+        </div>
+        <div class="plan-flow">
+          <div class="plan-input">
+            <div class="eyebrow" data-zh="输入">Input</div>
+            <p data-zh="当前任务及其需求">Current task and its requirements</p>
+            <p data-zh="物体 ID、嵌入向量、载荷大小及本地或远端驻留状态">Object IDs, embeddings, payload sizes and local/remote status</p>
+          </div>
+          <i class="connector" data-icon="right"></i>
+          <div class="plan-rule">
+            <b><i data-icon="reset"></i><span data-zh="递推式 ISE / byte">Recursive ISE / byte</span></b>
+            <p data-zh="优先卸载单位字节信息损失最小的载荷。每选一个，就重新评估剩余物体。">Select the payload with the smallest additional ISE per byte freed. Re-rank after each choice.</p>
+          </div>
+          <i class="connector" data-icon="right"></i>
+          <div class="plan-output">
+            <div class="eyebrow" data-zh="输出 · 物体数">Output · Objects</div>
+            <div class="keep"><i data-icon="keep"></i><span data-zh="目标驻留">Local target</span><b id="plan-local"></b></div>
+            <div class="push"><i data-icon="up"></i><span data-zh="暂时卸载">Push</span><b id="plan-push"></b></div>
+            <div class="pull"><i data-icon="down"></i><span data-zh="按需取回">Pull</span><b id="plan-pull"></b></div>
+          </div>
+        </div>
+        <figcaption lang="en"><b>Limit local payload bytes or information loss (%).</b> This demo uses a 35% byte budget. PORTER returns IDs; your app handles transfers.</figcaption>
+        <figcaption lang="zh-CN"><b>可指定本地载荷预算或可接受的信息损失比例。</b>演示中的预算为全部载荷字节数的 35%。PORTER 返回物体 ID，实际传输由应用执行。</figcaption>
+      </figure>
     </section>
 
     <section id="results" class="article">

@@ -28,7 +28,7 @@ npm run dev
 - `src/demo.ts`：任务切换、进度、物体信息和全屏。默认从 Cozy Reading → Art Display
   的 52% 暂停帧开始。选择任务将上一个目标集合视为起始集合；再点同一任务可重播。
   Push = 旧集合减新集合，Pull 反之，Keep 为交集，不包含双方均在云端的物体。
-  默认切换时 Push 13、Pull 12、Keep 2；墙上画作、扶手椅和茶几是三种操作的示例。
+  默认切换时 Push 13、Pull 12、Keep 2；目标驻留数为 Keep + Pull，即 14。方法图随演示任务同步更新。
 - `src/scene.ts`：点云、动态裁剪、标注、拾取。拖动旋转，点击物体查看详情，双指或
   全屏滚轮缩放。画布聚焦时可用左右箭头、+、-、Home。普通滚轮留给网页滚动。
   WebGL 2 或浏览器 gzip 解码不可用时显示预览图。
@@ -65,8 +65,8 @@ npm run build
 | Fig. 4 | `../Porter_CG/results/agx_task_replay/agx_windows_comparison_large_fonts_v1/agx_local_objects.png` 原图 |
 
 三个任务使用 `porter_treib_log_survival`，预算为完整 payload 字节数的 35%，
-每条需求取 top-5，阈值 0.2。浏览器只重放驻留变化，不运行 ISE 或测量网络。示例中 MiB 统计的是原始
-`pcd_np` 和 `pcd_color_np`，不是网页压缩包、实机传输字节或进程 RAM。
+每条需求取 top-5，阈值 0.2。浏览器只重放驻留变化，不运行 ISE 或测量网络。调度按原始
+`pcd_np` 和 `pcd_color_np` 的字节数计算，演示的计数和进度条按目标驻留物体数显示。
 背景去除了天花板；前景保留原点位数量及对应关系，显示坐标量化到毫米。
 淡色几何只提供位置参考，不代表把点云保存在 anchor 中。
 Room 0、Tier 3 和实机重放是三个独立场景/协议。

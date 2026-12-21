@@ -7,8 +7,6 @@ import type { RoomView } from './scene'
 export type Task = typeof tasks[number]
 export type Action = 'keep' | 'push' | 'pull' | 'remote'
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
-const totalBytes = room.objects.reduce((sum, o) => sum + o.payloadBytes, 0)
-const mib = (bytes: number) => (bytes / 1048576).toFixed(2)
 const actionText: Record<Action, [string, string]> = {
   keep: ['Keep on robot', '保留在本地'], push: ['Push to cloud', '推送至云端'],
   pull: ['Pull to robot', '拉取至本地'], remote: ['Stay in cloud', '保留在云端'],
@@ -46,19 +44,24 @@ export async function demo() {
     inspect.hidden = index < 0
     view?.select(index)
     if (index < 0) return
-    const { id, caption, payloadBytes } = room.objects[index]
+    const { id, caption } = room.objects[index]
     get('object-id').textContent = text('Object ', '物体 ') + String(id).padStart(2, '0') + ' · ' + text(...actionText[roles[index]])
     get('object-name').textContent = objectCaption(caption)
-    get('object-info').textContent = mib(payloadBytes) + text(' MiB payload · Anchor on robot', ' MiB 载荷 · 锚点在本地')
   }
   function showTransition() {
     get('sequence').innerHTML = title(from) + icon('right') + title(to)
     get('task-description').textContent = text(to.description, taskZh[to.id].description)
-    const bytes = to.targetBytes
-    get('resident').textContent = to.targetLocalIds.length + ' / ' + room.objects.length + text(' payloads', ' 个载荷')
-    get('fill').style.width = (100 * bytes / totalBytes) + '%'
-    get('bytes').textContent = text(mib(bytes) + ' of ' + mib(totalBytes) + ' MiB on board', '本地占用 ' + mib(bytes) + ' / ' + mib(totalBytes) + ' MiB')
-    for (const role of ['push', 'pull', 'keep']) get(role).textContent = String(roles.filter(r => r === role).length)
+    const count = to.targetLocalIds.length
+    get('resident').textContent = count + ' / ' + room.objects.length + text(' payloads', ' 个载荷')
+    get('fill').style.width = (100 * count / room.objects.length) + '%'
+    get('plan-from').textContent = title(from)
+    get('plan-task').textContent = title(to)
+    get('plan-local').textContent = String(count)
+    for (const role of ['push', 'pull', 'keep']) {
+      const n = String(roles.filter(r => r === role).length)
+      get(role).textContent = n
+      if (role !== 'keep') get('plan-' + role).textContent = n
+    }
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.task === to.id)))
     view?.transition(roles)
   }
