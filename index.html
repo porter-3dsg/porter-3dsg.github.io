@@ -59,8 +59,17 @@
         <a class="pill primary" href="https://openreview.net/forum?id=KAHOmLtOMn" target="_blank" rel="noopener" aria-label="Paper on OpenReview" data-zh-aria-label="在 OpenReview 查看论文"><i data-icon="paper"></i><span data-zh="论文">Paper</span></a>
         <a class="pill" href="https://arxiv.org/abs/2609.33258" target="_blank" rel="noopener" aria-label="Earlier preprint on arXiv" data-zh-aria-label="在 arXiv 查看早期预印本"><i data-icon="arxiv"></i>arXiv</a>
         <a class="pill" href="https://github.com/porter-3dsg/porter-3dsg" target="_blank" rel="noopener" aria-label="Code on GitHub" data-zh-aria-label="在 GitHub 查看代码"><i data-icon="github"></i><span data-zh="代码">Code</span></a>
+        <button class="pill" type="button" id="open-video" aria-haspopup="dialog" aria-controls="video-dialog"><i data-icon="video"></i><span data-zh="视频">Video</span></button>
         <a class="pill" href="#citation"><i data-icon="quote"></i>BibTeX</a>
       </div>
+      <dialog id="video-dialog" aria-labelledby="video-title">
+        <header>
+          <h2 id="video-title" data-zh="PORTER 项目介绍">PORTER overview</h2>
+          <a href="./porter-overview.mp4" download data-zh="下载 MP4">Download MP4</a>
+          <button type="button" data-icon="close" autofocus aria-label="Close video" data-zh-aria-label="关闭视频"></button>
+        </header>
+        <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="video-title"></video>
+      </dialog>
     </section>
 
     <section class="wrap" id="demo" aria-label="Interactive 3D demo" data-zh-aria-label="三维交互演示">

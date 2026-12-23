@@ -13,6 +13,7 @@ const paths: Record<string, string> = {
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
   orbit: '<path d="M17 5a10 5.5 0 1 0 5 4.7M17 1.7V6h-4.3" transform="translate(0 2)"/><circle cx="12" cy="12" r="2"/>',
   play: '<path fill="currentColor" stroke="none" d="M6 4.4a1.5 1.5 0 0 1 2.3-1.3l12 7.6a1.5 1.5 0 0 1 0 2.6l-12 7.6A1.5 1.5 0 0 1 6 19.6Z"/>',
+  video: '<circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9.5 7.5v9l7-4.5z"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
   up: '<path d="M12 20V4m-7 7 7-7 7 7"/>',
   down: '<path d="M12 4v16m7-7-7 7-7-7"/>',

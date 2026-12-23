@@ -8,6 +8,24 @@ document.querySelectorAll<HTMLElement>('[data-icon]').forEach(el => {
   el.innerHTML = icon(el.dataset.icon!)
 })
 
+const dialog = document.querySelector<HTMLDialogElement>('#video-dialog')!
+const video = dialog.querySelector('video')!
+document.querySelector<HTMLButtonElement>('#open-video')!.onclick = () => {
+  dialog.showModal()
+  // Only request the poster and the movie after the visitor opens the player.
+  video.poster = './porter-overview.webp'
+  video.src = dialog.querySelector<HTMLAnchorElement>('a[download]')!.href
+  video.play().catch(() => { /* Native controls remain available if playback is blocked. */ })
+}
+dialog.querySelector('button')!.onclick = () => dialog.close()
+dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+dialog.onkeydown = event => { if (event.key === 'Escape') event.stopPropagation() }
+dialog.onclose = () => {
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+}
+
 const labels = ['PORTER', 'Requirement/Byte', 'CLIP/Byte', 'Largest-First', 'Random']
 const bars = document.querySelector<HTMLElement>('#bars')!
 const slider = document.querySelector<HTMLInputElement>('#offload')!

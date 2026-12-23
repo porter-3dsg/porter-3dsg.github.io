@@ -62,8 +62,18 @@ sup { position:relative; top:-.55em; vertical-align:baseline; font-weight:600; l
 .pill { gap:8px; font-size:14px; line-height:1; font-weight:600; padding:0 19px; height:41px; border:1px solid #d8dfdf; border-radius:25px; background:white; transition:background .18s,border-color .18s,transform .18s }
 .pill i { font-size:17px }
 .pill.primary { background:#17272c; border-color:#17272c; color:white; padding:0 22px }
-a.pill:hover { background:#f1f9f7; border-color:#a7c8c1; transform:translateY(-1px) }
+.pill:hover { background:#f1f9f7; border-color:#a7c8c1; transform:translateY(-1px) }
 a.primary:hover { color:white; background:#096d60; border-color:#096d60 }
+
+#video-dialog { width:min(1100px,94vw,calc((94dvh - 56px) * 16 / 9)); max-width:none; max-height:none; padding:0; border:0; border-radius:16px; color:var(--ink); box-shadow:0 20px 80px #00151545 }
+#video-dialog::backdrop { background:#08191dda }
+#video-dialog header { display:flex; align-items:center; gap:12px; height:56px; padding:0 10px 0 18px }
+#video-title { margin-right:auto; font-size:clamp(14px,3.6vw,18px); font-weight:750; letter-spacing:-.025em }
+#video-dialog a { color:var(--teal); font-size:clamp(12px,3vw,14px); font-weight:600 }
+#video-dialog a:hover { text-decoration:underline }
+#video-dialog button { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; font-size:21px }
+#video-dialog button:hover { background:#eaf5f2; color:var(--teal) }
+#video-dialog video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#101b22 }
 
 /* One scene, with controls in the quiet margins of the cutaway. */
 .viewer { border:1px solid #d6e2df; border-radius:23px; overflow:hidden; background:white; box-shadow:0 10px 35px #173f390a,0 3px 7px #173f3905 }
@@ -130,7 +140,7 @@ a.primary:hover { color:white; background:#096d60; border-color:#096d60 }
 .viewer:fullscreen,.viewer.enlarged { width:100%; height:100dvh; display:flex; flex-direction:column; border-radius:0; border:0 }
 .viewer.enlarged { position:fixed; inset:0; z-index:100 }
 .viewer:fullscreen .stage,.viewer.enlarged .stage { flex:1; height:auto }
-body:has(.enlarged) { overflow:hidden }
+body:has(.enlarged, #video-dialog[open]) { overflow:hidden }
 .caption,figcaption { color:#63717b; line-height:1.65; font-size:13px; text-align:center }
 .caption { margin:16px auto 0; max-width:980px; text-wrap:balance }
 .caption b { font-weight:630; color:#415359 }
@@ -355,13 +365,15 @@ footer a:last-child { margin-left:auto }
   .pin { font-size:9.5px; gap:2px; padding-inline:5px }
   footer { margin-top:42px; gap:11px; font-size:12px }
 }
+@media(max-width:470px) {
+  .links { max-width:320px; margin-inline:auto }
+  .pill,.pill.primary { flex:0 0 calc((100% - 12px) / 3); padding-inline:8px; justify-content:center }
+}
 @media(max-width:380px) {
   nav { gap:7px; font-size:11px }
   .nav .brand { gap:4px; font-size:14px }
   .nav .brand img { width:21px; height:21px }
   #language { padding:4px 6px; font-size:11px }
-  .links { max-width:284px; margin-inline:auto; display:grid; grid-template-columns:1fr 1fr }
-  .pill,.pill.primary { padding-inline:8px; font-size:12px; justify-content:center }
   #tasks button i { display:none }
   .bar { grid-template-columns:98px 1fr 44px; font-size:11px }
   .bar b { font-size:10.5px }

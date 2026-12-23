@@ -23,6 +23,8 @@ npm run dev
 
 - `index.html`：标题、作者与单位、论文链接、正文、实机结果、引用及搜索元数据。
   Paper 指向 OpenReview，arXiv 指向早期预印本，Code 指向算法仓库。
+- Video 在页内播放 43.5 秒的项目介绍。点击后才加载 `public/porter-overview.mp4`
+  和封面 `public/porter-overview.webp`，可下载 MP4，按 Esc 或点击遮罩关闭。
 - `src/language.ts`：中英文切换及语言偏好。切换语言不会重置当前任务和图表滑块。
 - `src/style.css`：排版、配色、响应式布局。Inter、Manrope 由 npm 打包到本地。
 - `src/demo.ts`：任务切换、进度、物体信息和全屏。默认从 Cozy Reading → Art Display
